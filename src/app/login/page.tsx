@@ -1,39 +1,48 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import supabase from "@/lib/supabaseClient";
-import { useRouter } from "next/navigation";
+import { useAuth } from '@/components/authProvider';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const { login } = useAuth();
   const router = useRouter();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
-  const handleLogin = async () => {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
 
-    if (error) {
-      console.error("Login failed:", error.message);
-      alert(error.message);
-    } else {
-          //   router.push(role === 'admin' ? '/dashboard/admin' : '/dashboard/intern');
-      router.push("/dashboard/admin");
+    const user = await login(email, password);
+    
+    if (user) {
+      // ✅ Redirect based on role
+      if (user.role === 'admin') {
+        router.push('/dashboard/admin');
+      } else if (user.role === 'intern') {
+        router.push('/dashboard/intern');
+      } else {
+        router.push('/unauthorized');
+      }
     }
   };
-
+ 
   return (
-    <div>
+    <form onSubmit={handleSubmit}>
       <h2>Login</h2>
-      <input placeholder="Email" onChange={(e) => setEmail(e.target.value)} />
       <input
-        placeholder="Password"
-        type="password"
-        onChange={(e) => setPassword(e.target.value)}
+        type="email"
+        placeholder="Email"
+        value={email}
+        onChange={e => setEmail(e.target.value)}
       />
-      <button onClick={handleLogin}>Login</button>
-    </div>
+      <input
+        type="password"
+        placeholder="Password"
+        value={password}
+        onChange={e => setPassword(e.target.value)}
+      />
+      <button type="submit">Login</button>
+    </form>
   );
 }

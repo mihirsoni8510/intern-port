@@ -1,4 +1,4 @@
-import { AuthProvider } from '@/components/authProvider';
+import { AuthProvider } from "@/components/authProvider";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
