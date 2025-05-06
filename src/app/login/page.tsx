@@ -23,14 +23,18 @@ export default function LoginPage() {
     }
 
     if (data.user) {
-      const userRole = data.user?.role || data.user?.role;
-
+      const userRole = data.user?.role;
       if (userRole === "admin") {
+        console.log('admin')
         router.push("/dashboard/admin");
-      } else userRole === "authenticated";
-      {
+      } else if (userRole === "authenticated") {
+        console.log('intern')
         router.push("/dashboard/intern");
+      } else
+      {
+        router.push("/dashboard");
       }
+     
     }
   };
 
