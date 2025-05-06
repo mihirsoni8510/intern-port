@@ -12,11 +12,11 @@ export default function InternDashboard() {
   const { user } = useAuth();
   const router = useRouter();
 
-  // useEffect(() => {
-  //   if(user && user.role !== 'intern'){
-  //     router.push('/dashboard/admin');
-  //   }
-  // },[user]);
+  useEffect(() => {
+    if(user && user.role !== 'intern'){
+      router.push('/dashboard/admin');
+    }
+  },[user]);
 
   return (
     <div>
