@@ -1,7 +1,11 @@
 import { useState, useEffect } from "react";
 import { Home, User, Clipboard, Book, LogOut, Settings, Bell, ChevronLeft, ChevronRight, Moon, Sun } from "lucide-react";
 
-export default function Sidebar({ onSelect }) {
+interface SidebarProps {
+  onSelect?: (page: string) => void;
+}
+
+export default function Sidebar({ onSelect }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
   const [activePage, setActivePage] = useState("home");
@@ -23,11 +27,7 @@ export default function Sidebar({ onSelect }) {
     onSelect?.(page);
   };
 
-  // Toggle dark mode
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    // You would typically apply a dark class to your root element here
-  };
+ 
 
   // Format time for the clock
   const formatTime = (date) => {

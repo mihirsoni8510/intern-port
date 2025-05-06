@@ -46,6 +46,14 @@ export default function InternDashboard() {
                                         <span className="ml-2 text-sm text-green-500">on track</span>
                                     </div>
                                 </div>
+
+                                <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                                    <h3 className="font-medium text-gray-700 mb-1">Leave</h3>
+                                    <div className="flex items-baseline">
+                                        <span className="text-3xl font-bold text-gray-800">10</span>
+                                        <span className="ml-2 text-sm text-green-500">this month</span>
+                                    </div>
+                                </div>
                             </div>
                             
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
