@@ -14,7 +14,7 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const pathname = request.nextUrl.pathname;
-
+  console.log("middleware")
   if (pathname === "/signup") {
     return response;
   }
@@ -40,7 +40,7 @@ export async function middleware(request: NextRequest) {
       if (pathname.startsWith("/dashboard/admin")) {
         return response;
       } else {
-        console.log("admin in middlewarre")
+      
         return NextResponse.redirect(new URL("/dashboard/admin", request.url));
       }
     } else if (userRole === "authenticated") {

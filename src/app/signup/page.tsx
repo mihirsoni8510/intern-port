@@ -15,7 +15,7 @@ export default function SignupPage() {
       email,
       password,
     });
-
+   
     if (error) {
       console.error("Signup Error:", error);
       alert(error.message);
@@ -23,7 +23,7 @@ export default function SignupPage() {
     }
    
     const userId = data.user?.id;
-
+      
     if (!userId) {
       alert("Signup failed. No user ID found.");
       return;

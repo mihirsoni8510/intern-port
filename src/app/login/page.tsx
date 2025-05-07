@@ -1,6 +1,5 @@
 "use client";
 
-import { useAuth } from "@/components/authProvider";
 import supabase from "@/lib/supabaseClient";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -22,7 +21,22 @@ export default function LoginPage() {
       return;
     }
 
+    if (data.session) {
+      // Set session into cookies
+      await fetch('/auth/callback', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          access_token: data.session.access_token,
+          refresh_token: data.session.refresh_token,
+        }),
+      });
+    }
+
     if (data.user) {
+      console.log(data.user)
       const userRole = data.user?.role;
       if (userRole === "admin") {
         console.log('admin')
