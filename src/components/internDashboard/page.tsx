@@ -79,7 +79,7 @@ export default function InternDashboard() {
                 </p>
               </div>
               <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-                {/* <ProfileCard /> */}
+                <ProfileCard />
               </div>
             </>
           )}

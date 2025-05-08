@@ -11,7 +11,6 @@
 //         </div>
 //       </div>
 
-      
 //       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 //         <div>
 //           <h4 className="text-sm font-medium text-gray-500 mb-1">Email</h4>
@@ -30,7 +29,7 @@
 //           <p className="text-gray-800">May 1, 2025</p>
 //         </div>
 //       </div>
-      
+
 //       <div>
 //         <h4 className="text-sm font-medium text-gray-500 mb-2">Skills</h4>
 //         <div className="flex flex-wrap gap-2">
@@ -41,16 +40,16 @@
 //           <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm">TypeScript</span>
 //         </div>
 //       </div>
-      
+
 //       <div>
 //         <h4 className="text-sm font-medium text-gray-500 mb-2">Biography</h4>
 //         <p className="text-gray-700">
-//           Computer Science graduate with a passion for web development and UX design. 
-//           Currently focused on building responsive web applications using React and 
+//           Computer Science graduate with a passion for web development and UX design.
+//           Currently focused on building responsive web applications using React and
 //           Next.js. Eager to learn new technologies and contribute to meaningful projects.
 //         </p>
 //       </div>
-      
+
 //       <div className="pt-4 flex justify-end">
 //         <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
 //           Edit Profile
@@ -60,67 +59,113 @@
 //   );
 // }
 
-
-
-
-import { createClient } from "@supabase/supabase-js";
-import { useEffect, useState } from "react";
-
-
+// import useUser from "@/utils/hooks/useUser";
+// import { createClient } from "@supabase/supabase-js";
+// import { useEffect, useState } from "react";
 
 // const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 // const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
 // const supabase = createClient(supabaseUrl, supabaseAnonKey);
-// console.log(supabase,"supabase")
 
-export default function ProfileCard(){
-  //state 
-  const[user,setUser] = useState(null);
-  const[loading, setLoading] = useState(true);
-  const[error, setError] = useState<string | null>(null);
+// export default function ProfileCard() {
+//   //state
+//   const { user: authUser, loading: authLoading, error: authError } = useUser();
+//   const [profileData, setProfileData] = useState(null);
+//   const [loading, setLoading] = useState(true);
+//   const [error, setError] = useState<string | null>(null);
 
-  //edit mode
-  const [isEditing,setIsEditing] = useState(false);
-  const [editedUser, setEditedUser] = useState(null);
+//   //edit mode
+//   const [isEditing, setIsEditing] = useState(false);
+//   const [editedUser, setEditedUser] = useState(null);
 
-  useEffect(() => {
-    async function fetchUserProfile() {
-      try{
-        setLoading(true);
+//   useEffect(() => {
+//     async function fetchUserProfile() {
+//       if (!authUser) return;
 
-        const userId = '1';
+//       try {
+//         setLoading(true);
 
-        const { data,error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', userId)
-        .single();
-console.log(data,"data")
-        if(error) throw error;
+//         const { data, error } = await supabase
+//           .from("profiles")
+//           .select("*")
+//           .eq("id", authUser.id)
+//           .single();
+//         console.log(fetchUserProfile);
+//         if (error) throw error;
 
-        setUser(data);
-      } catch (err) {
-        console.error('Error fetching profile:', err);
-        setError('Failed to load profile data');
-      } finally {
-        setLoading(false);
+//         setProfileData(data);
+//       } catch (err) {
+//         console.error("Error fetching profile:", err);
+//         setError("Failed to load profile data");
+//       } finally {
+//         setLoading(false);
+//       }
+//     }
+
+//     if (!authLoading) {
+//       fetchUserProfile();
+//     }
+//   }, [authUser, authLoading]);
+
+//   // handle form input changes
+//   // const handlChange = (e) => {
+//   //   const { name, value } = e.target;
+
+//   //   if (name == "skills") {
+//   //     const skillArray = value.split(',').map(skill => skill.trim());
+//   //     setEditedProfile({ ...editedProfile, skills: skillsArray });
+//   //   } else {
+//   //     setEditedProfile({ ...editedProfile, [name]: value });
+//   //   }
+//   // };
+// }
+
+import supabase from '@/lib/supabaseClient';
+import useUser from '@/utils/hooks/useUser';
+import React, { useEffect, useState } from 'react'
+
+const ProfileCard = () => {
+  const { user: authUser, loading: authLoading, error: authError } = useUser();
+    const [profileData, setProfileData] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+  
+    //edit mode
+    const [isEditing, setIsEditing] = useState(false);
+    const [editedUser, setEditedUser] = useState(null);
+  
+    useEffect(() => {
+      async function fetchUserProfile() {
+        if (!authUser) return;
+  
+        try {
+          setLoading(true);
+  
+          const { data, error } = await supabase
+            .from("profiles")
+            .select("*")
+            .eq("id", authUser.id)
+            .single();
+          console.log(data);
+          if (error) throw error;
+  
+          setProfileData(data);
+        } catch (err) {
+          console.error("Error fetching profile:", err);
+          setError("Failed to load profile data");
+        } finally {
+          setLoading(false);
+        }
       }
-    }
-
-    fetchUserProfile();
-  }, []);
-
-  // handle form input changes
-    const handlChange = (e) => {
-      const { name, value } = e.target;
-
-      if(name == 'skills'){
-        
+  
+      if (!authLoading) {
+        fetchUserProfile();
       }
-    }
-
-
-
-
+    }, [authUser, authLoading]);
+  return (
+    <div>ProfileCard</div>
+  )
 }
+
+export default ProfileCard

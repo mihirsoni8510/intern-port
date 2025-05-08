@@ -36,7 +36,7 @@ export default function LoginPage() {
     }
 
     if (data.user) {
-      console.log(data.user)
+     
       const userRole = data.user?.role;
       if (userRole === "admin") {
         console.log('admin')

@@ -14,7 +14,7 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const pathname = request.nextUrl.pathname;
-  console.log("middleware")
+  
   if (pathname === "/signup") {
     return response;
   }
