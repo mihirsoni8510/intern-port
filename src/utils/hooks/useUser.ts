@@ -34,8 +34,7 @@ const useUser = (): UserSession => {
           return;
         }
 
-        const { data: userData, error: userError } =
-          await client.auth.getUser();
+        const { data: userData, error: userError } = await client.auth.getUser();
 
         if (userError) {
           setError("Error fetching user: " + userError.message);
@@ -50,7 +49,22 @@ const useUser = (): UserSession => {
         setLoading(false);
       }
     };
+
     fetchUser();
+
+    // ✅ Listen for auth state changes
+    const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        setUser(session.user);
+        setError(null);
+      } else {
+        setUser(null);
+      }
+    });
+
+    return () => {
+      listener.subscription.unsubscribe();
+    };
   }, []);
 
   return { user, loading, error };
