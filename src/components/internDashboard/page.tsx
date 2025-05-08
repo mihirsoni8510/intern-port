@@ -1,6 +1,6 @@
 "use client";
 
-import ProfileCard from "@/app/dashboard/intern/components/ProfileCard";
+import ProfileCard from "@/app/dashboard/intern/components/profileCard/ProfileCard";
 import TaskList from "@/app/dashboard/intern/components/TaskList";
 import Sidebar from "@/components/internDashboard/sideBar";
 import { useState } from "react";
@@ -12,7 +12,7 @@ export default function InternDashboard() {
     <div className="flex h-screen bg-gray-50">
       <Sidebar onSelect={setSelectedPage} />
 
-      <main className="flex-grow p-8 overflow-y-auto">
+      <main className="flex-grow p-8 ">
         <div className="max-w-7xl mx-auto">
           {selectedPage === "home" && (
             <>
@@ -72,14 +72,11 @@ export default function InternDashboard() {
 
           {selectedPage === "profile" && (
             <>
-              <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-800">My Profile</h1>
-                <p className="text-gray-500 mt-1">
-                  View and edit your profile information
-                </p>
+              <div className="mb-4">
+                
               </div>
               <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-                <ProfileCard />
+                <ProfileCard/>
               </div>
             </>
           )}
