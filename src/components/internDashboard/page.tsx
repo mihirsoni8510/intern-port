@@ -1,13 +1,13 @@
 "use client";
 
-import ProfileCard from "@/app/dashboard/intern/components/profileCard/ProfileCard";
-import TaskList from "@/app/dashboard/intern/components/TaskList";
+import ProfileCard from "@/app/dashboard/intern/components/profileCard/profileCard";
+import TaskList from "@/app/dashboard/intern/components/taskList/taskList"
 import Sidebar from "@/components/internDashboard/sideBar";
 import { useState } from "react";
 
 export default function InternDashboard() {
   const [selectedPage, setSelectedPage] = useState("home");
-
+``
   return (
     <div className="flex h-screen bg-gray-50">
       <Sidebar onSelect={setSelectedPage} />
@@ -63,7 +63,7 @@ export default function InternDashboard() {
                 </div>
 
                 <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
-                  <h2 className="text-lg font-semibold mb-4">My Profile</h2>
+                  {/* <h2 className="text-lg font-semibold mb-4">My Profile</h2> */}
                   <ProfileCard />
                 </div>
               </div>

@@ -9,3 +9,7 @@ export interface ProfileData {
     biography?: string;
   }
   
+
+export interface TaskData {
+  task?: string[] | null;
+} 

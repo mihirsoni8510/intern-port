@@ -1,49 +1,69 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import supabase from "@/lib/supabaseClient";
 import useUser from "@/utils/hooks/useUser";
 import ProfileDisplay from "./profileDisplay";
 import EditProfileForm from "./editProfileData";
-import { ProfileData } from "../profileTypes";
-
+import { ProfileData } from "../type";
 
 const ProfileCard = () => {
   const { user: authUser, loading: authLoading } = useUser();
-  
+
   const [profileData, setProfileData] = useState<ProfileData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
 
-  useEffect(() => {
-    async function fetchUserProfile() {
-      if (!authUser) return;
+  async function fetchUserProfile() {
+    try {
+      setLoading(true);
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", authUser?.id || "")
+        .single();
 
+      if (error) throw error;
+      setProfileData(data);
+      setLoading(false);
+      setError(null); // clear any previous error
+    } catch (err) {
+      setError(error);
+    } finally {
+      setLoading(false);
+    }
+  }
+  useEffect(() => {
+    if (!authUser || authLoading) return;
+    async function fetchUserProfile() {
       try {
+        setLoading(true);
         const { data, error } = await supabase
           .from("profiles")
           .select("*")
-          .eq("id", authUser.id)
+          .eq("id", authUser?.id || "")
           .single();
 
         if (error) throw error;
-
         setProfileData(data);
+        setLoading(false);
+        setError(null); // clear any previous error
       } catch (err) {
         setError(error);
       } finally {
         setLoading(false);
       }
     }
-
-    if (authUser && !authLoading) {
-      fetchUserProfile();
-    }
+    fetchUserProfile();
   }, [authUser, authLoading]);
 
-  
- 
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-64">Loading...</div>
+    );
+  }
+
   const handleSaveProfile = async (updatedData: ProfileData) => {
     try {
       const { data, error } = await supabase
@@ -53,17 +73,12 @@ const ProfileCard = () => {
 
       if (error) throw error;
 
-      setProfileData(updatedData);  // update UI
-      setIsEditing(false);  // exit edit mode
+      setProfileData(updatedData);
+      setIsEditing(false);
     } catch (err) {
       console.error("Failed to save profile", err);
     }
   };
-
-
-  if (authLoading || loading) {
-    return <div className="flex justify-center items-center h-64">Loading...</div>;
-  }
 
   if (!authUser) {
     return (
@@ -74,7 +89,6 @@ const ProfileCard = () => {
       </div>
     );
   }
-
 
   if (isEditing && profileData) {
     return (

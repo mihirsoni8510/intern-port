@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
 import { Home, User, Clipboard, Book, LogOut, Settings, Bell, ChevronLeft, ChevronRight, Moon, Sun } from "lucide-react";
 
+
+
 interface SidebarProps {
   onSelect?: (page: string) => void;
+
 }
 
 export default function Sidebar({ onSelect }: SidebarProps) {
@@ -54,7 +57,7 @@ export default function Sidebar({ onSelect }: SidebarProps) {
             <div className="mr-3">
               <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl">
                 IP
-              </div>
+              </div>  
             </div>
           )}
           {!collapsed && (
@@ -82,7 +85,7 @@ export default function Sidebar({ onSelect }: SidebarProps) {
                 JD
               </div>
               <div className="ml-3">
-                <p className={`font-medium ${darkMode ? 'text-white' : 'text-gray-800'}`}>John Doe</p>
+                <p className={`font-medium ${darkMode ? 'text-white' : 'text-gray-800'}`}>mmmm</p>
                 <p className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>Software Intern</p>
               </div>
             </div>

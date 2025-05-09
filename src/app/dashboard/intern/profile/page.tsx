@@ -1,12 +1,9 @@
-import ProfileCard from "../components/profileCard/ProfileCard";
+import ProfileCard from "../components/profileCard/profileCard";
 
-
-
-export default function profilePage(){
-    return (
-        <div className="p-8">
-           
-            <ProfileCard />
-        </div>
-    )
+export default function profilePage() {
+  return (
+    <div className="p-8">
+      <ProfileCard />
+    </div>
+  );
 }

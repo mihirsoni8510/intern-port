@@ -1,8 +1,8 @@
 "use client";
 
 import { Formik, Form, Field, ErrorMessage } from "formik";
-import { ProfileSchema } from "../profileSchema";
-import { ProfileData } from "../profileTypes";
+import { ProfileSchema } from "../schema";
+import { ProfileData } from "../type";
 import React from "react";
 
 interface EditProfileFormProps {
