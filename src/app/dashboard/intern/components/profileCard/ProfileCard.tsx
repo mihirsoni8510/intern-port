@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import supabase from "@/lib/supabaseClient";
 import useUser from "@/utils/hooks/useUser";
 import ProfileDisplay from "./profileDisplay";
@@ -15,25 +15,6 @@ const ProfileCard = () => {
   const [error, setError] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
 
-  async function fetchUserProfile() {
-    try {
-      setLoading(true);
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", authUser?.id || "")
-        .single();
-
-      if (error) throw error;
-      setProfileData(data);
-      setLoading(false);
-      setError(null); // clear any previous error
-    } catch (err) {
-      setError(error);
-    } finally {
-      setLoading(false);
-    }
-  }
   useEffect(() => {
     if (!authUser || authLoading) return;
     async function fetchUserProfile() {
@@ -46,8 +27,14 @@ const ProfileCard = () => {
           .single();
 
         if (error) throw error;
-        setProfileData(data);
-        setLoading(false);
+        
+        // Ensure email is set from authUser if not present in profile data
+        const profileWithEmail = {
+          ...data,
+          email: data.email || authUser?.email,
+        };
+        
+        setProfileData(profileWithEmail);
         setError(null); // clear any previous error
       } catch (err) {
         setError(error);
@@ -66,17 +53,24 @@ const ProfileCard = () => {
 
   const handleSaveProfile = async (updatedData: ProfileData) => {
     try {
+      // Ensure the email is included in the update
+      const dataToUpdate = {
+        ...updatedData,
+        email: updatedData.email || (authUser?.email || ""),
+      };
+      
       const { data, error } = await supabase
         .from("profiles")
-        .update(updatedData)
+        .update(dataToUpdate)
         .eq("id", authUser?.id);
 
       if (error) throw error;
 
-      setProfileData(updatedData);
+      setProfileData(dataToUpdate);
       setIsEditing(false);
     } catch (err) {
       console.error("Failed to save profile", err);
+      throw err; // Re-throw to be caught by the form's error handler
     }
   };
 
@@ -93,9 +87,12 @@ const ProfileCard = () => {
   if (isEditing && profileData) {
     return (
       <EditProfileForm
-        profileData={profileData}
+        profileData={{
+          ...profileData,
+          email: profileData.email || authUser.email || "", // Ensure email is always set
+        }}
         onSubmit={handleSaveProfile}
-        onCancel={() => setIsEditing(false)} // pass this to update profile after saving
+        onCancel={() => setIsEditing(false)}
       />
     );
   }
