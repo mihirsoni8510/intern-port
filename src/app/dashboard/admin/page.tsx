@@ -1,17 +1,40 @@
-"use client";
+import { redirect } from "next/navigation";
+import { createClient } from "@/utils/auth-helpers/server"; // Assuming this is your SSR client
+import { cookies } from "next/headers";
 
-import { useAuth } from "@/components/authProvider";
-import { useRouter } from "next/navigation";
+export default async function AdminDashboardPage() {
+  const cookieStore = cookies();
+  const supabase = await createClient();
 
-export default function AdminDashboard() {
-  const { user } = useAuth();
-  const router = useRouter();
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
 
+  if (error || !user) {
+    return redirect("/login");
+  }
+
+  // Fetch user role from your users table
+  const { data: userData, error: userError } = await supabase
+    .from("users")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (userError || !userData) {
+    return redirect("/login");
+  }
+
+  if (userData.role !== "admin") {
+    return redirect("/dashboard/intern");
+  }
 
   return (
     <div>
-      <h1>Admin Dashboard</h1>
-      <p>Welcome, {user?.email}</p>
+      <h1>Admin Dashboard (Server Protected)</h1>
+      <p>Welcome, {user.email}</p>
+      <p>Role: {userData.role}</p>
     </div>
   );
 }

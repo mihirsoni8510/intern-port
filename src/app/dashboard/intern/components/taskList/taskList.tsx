@@ -166,14 +166,32 @@
 
 import supabase from "@/lib/supabaseClient";
 import useUser from "@/utils/hooks/useUser";
-import { useEffect, useState } from "react";
-import { TaskData } from "../type";
+import { useEffect, useState,useRef } from "react";
+import { TaskData as TaskType } from "../type";
+import { FormikProps } from "formik";
+import { toast } from "sonner";
+
+
+
+type FormValues = {
+  title: string;
+  description: string;
+  status: string;
+  priority: string;
+  due_Date: string;
+  task: any[];
+
+}
 
 const TaskList = () => {
   const { user: authUser } = useUser();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [taskData, setTaskData] = useState<TaskData | null>(null);
+  // const [taskData, setTaskData] = useState<TaskData | null>(null);
+  const [dbData, setDbData] = useState<Partial<TaskType>>();
+  const formikRef = useRef<FormikProps<FormValues>>(null);
+   const [hasUnsavedChanges, setHasUnsavedChanges] = useState<boolean>(false);
+
 
   useEffect(() => {
     async function fetchTask() {
@@ -181,7 +199,7 @@ const TaskList = () => {
         setLoading(false);
         return;
       }
-      console.log(authUser.id)
+      
       try {
         setLoading(true);
         const { data, error } = await supabase
@@ -191,7 +209,7 @@ const TaskList = () => {
           .single();
 
         if (error) throw error;
-        setTaskData(data);
+        // setTaskData(data);
         setError(null);
       } catch (err) {
         setError(error);
@@ -202,7 +220,34 @@ const TaskList = () => {
     fetchTask();
   }, [authUser]);
 
-  // return <>{TaskList}</>;
+  useEffect(() => {
+    if(dbData && formikRef.current) {
+      formikRef.current.setValues({
+        title: dbData.title || "",
+        description: dbData.description || "",
+        status: dbData.status || "",
+        priority: dbData.priority || "",
+        due_Date: dbData.due_Date || "",
+        task: dbData.task || []
+      });
+    }
+  }, [dbData]);
+
+  useEffect(() => {
+    if (hasUnsavedChanges){
+      const reminder = setTimeout(() => {
+        toast.info("Don't forget to save your changes using the 'Save All Entries' button!");
+    }, 2000);
+
+    return () => clearTimeout(reminder);
+  }
+  }, [hasUnsavedChanges]);
+
+  const handleSubmit = async (values: FormValues) => {
+    const dbValues = {
+      
+    }
+  }
 };
 
 export default TaskList;
