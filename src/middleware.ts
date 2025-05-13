@@ -75,7 +75,7 @@ export async function middleware(request: NextRequest) {
   const { data: { session } } = await supabase.auth.getSession();
   
   // Public routes that don't require authentication
-  const publicRoutes = ["/login", "/signup", "/forgot-password"];
+  const publicRoutes = ["/signin", "/signup", "/forgot-password"];
   const isPublicRoute = publicRoutes.some(route => 
     request.nextUrl.pathname === route || 
     request.nextUrl.pathname.startsWith(`${route}/`)
@@ -88,7 +88,7 @@ export async function middleware(request: NextRequest) {
   
   // If no session, redirect to login
   if (!session) {
-    const redirectUrl = new URL("/login", request.url);
+    const redirectUrl = new URL("/signin", request.url);
     return NextResponse.redirect(redirectUrl);
   }
 
@@ -102,7 +102,7 @@ export async function middleware(request: NextRequest) {
   if (error || !userData) {
     console.error("Error fetching user role:", error?.message);
     // If we can't determine the role, redirect to login
-    const redirectUrl = new URL("/login", request.url);
+    const redirectUrl = new URL("/signin", request.url);
     return NextResponse.redirect(redirectUrl);
   }
 

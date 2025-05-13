@@ -99,7 +99,7 @@ type User = {
 type AuthContextType = {
   user: User | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<User>;
+  signin: (email: string, password: string) => Promise<User>;
   logout: () => Promise<void>;
 };
 
@@ -140,9 +140,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     checkSession();
   }, []);
 
-  const login = async (email: string, password: string): Promise<User> => {
+  const signin = async (email: string, password: string): Promise<User> => {
     try {
-      const response = await fetch("/api/auth/login", {
+      const response = await fetch("/api/auth/signin", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -176,7 +176,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       });
       
       setUser(null);
-      router.push("/login");
+      router.push("/signin");
     } catch (error) {
       console.error("Logout error:", error);
       throw error;
@@ -186,7 +186,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const value = {
     user,
     loading,
-    login,
+    signin,
     logout
   };
 

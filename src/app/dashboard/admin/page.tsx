@@ -12,7 +12,7 @@ export default async function AdminDashboardPage() {
   } = await supabase.auth.getUser();
 
   if (error || !user) {
-    return redirect("/login");
+    return redirect("/signin");
   }
 
   // Fetch user role from your users table
@@ -23,7 +23,7 @@ export default async function AdminDashboardPage() {
     .single();
 
   if (userError || !userData) {
-    return redirect("/login");
+    return redirect("/signin");
   }
 
   if (userData.role !== "admin") {
