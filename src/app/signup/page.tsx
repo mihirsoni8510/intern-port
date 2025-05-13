@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useFormState } from "react-dom";
-import { signup } from "../actions";
+import { signup } from "../actions/signup";
 
 export default function SignupPage() {
   const [state, formAction] = useFormState(signup, { message: "" });
