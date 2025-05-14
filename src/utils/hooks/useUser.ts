@@ -44,4 +44,5 @@ export default function useUser() {
   }, []);
 
   return { user, loading, error };
-}
+};
+

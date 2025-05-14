@@ -26,8 +26,8 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ serverProfile }) => {
       setLoading(false);
       return;
     }
-
-    // Only fetch from client if we don't have server data
+    console.log('data', setProfileData)
+ setProfileData   // Only fetch from client if we don't have server data
     // if (!authUser || authLoading) return;
     
     // async function fetchUserProfile() {
@@ -60,7 +60,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ serverProfile }) => {
     
     // fetchUserProfile();
   }, [authUser, authLoading, serverProfile]);
-
+console.log(authUser,'data')
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">Loading...</div>
@@ -85,7 +85,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ serverProfile }) => {
       setProfileData(dataToUpdate);
       setIsEditing(false);
     } catch (err) {
-      console.error("Failed to save profile", err);
+    
       throw err; // Re-throw to be caught by the form's error handler
     }
   };
