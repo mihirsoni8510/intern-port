@@ -1,11 +1,12 @@
+"use client";
 import { useState, useEffect } from "react";
-import { Home, User, Clipboard, Book, LogOut, Settings, Bell, ChevronLeft, ChevronRight, Moon, Sun } from "lucide-react";
-
-
+import {
+  Home, User, Clipboard, Book,
+  ChevronLeft, ChevronRight
+} from "lucide-react";
 
 interface SidebarProps {
   onSelect?: (page: string) => void;
-
 }
 
 export default function Sidebar({ onSelect }: SidebarProps) {
@@ -13,39 +14,27 @@ export default function Sidebar({ onSelect }: SidebarProps) {
   const [darkMode, setDarkMode] = useState(false);
   const [activePage, setActivePage] = useState("home");
   const [notifications, setNotifications] = useState(3);
-  const [time, setTime] = useState(new Date());
+  const [time, setTime] = useState<Date | null>(null);
 
-  // Update time every minute
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTime(new Date());
-    }, 60000);
-    
+    setTime(new Date());
+    const timer = setInterval(() => setTime(new Date()), 60000);
     return () => clearInterval(timer);
   }, []);
 
-  // Handle navigation and active state
   const handleNavigation = (page: string): void => {
     setActivePage(page);
     onSelect?.(page);
   };
 
- 
-
-  // Format time for the clock
-  const formatTime = (date: Date): string => {
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  };
-
   return (
-    <aside 
-      className={`${collapsed ? 'w-20' : 'w-72'} ${darkMode ? 'bg-gray-900 text-gray-100' : 'bg-white'} 
-      h-screen relative transition-all duration-300 shadow-lg flex flex-col justify-between`}
-    >
+    <aside className={`${collapsed ? 'w-20' : 'w-72'} ${darkMode ? 'bg-gray-900 text-gray-100' : 'bg-white'} 
+      h-screen relative transition-all duration-300 shadow-lg flex flex-col justify-between`}>
+      
       {/* Toggle button */}
-      <button 
+      <button
         onClick={() => setCollapsed(!collapsed)}
-        className={`absolute -right-3 top-10 bg-blue-600 rounded-full p-1 text-white shadow-md z-10 hover:bg-blue-700 transition-colors`}
+        className="absolute -right-3 top-10 bg-blue-600 rounded-full p-1 text-white shadow-md z-10 hover:bg-blue-700 transition-colors"
       >
         {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
       </button>
@@ -57,15 +46,17 @@ export default function Sidebar({ onSelect }: SidebarProps) {
             <div className="mr-3">
               <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl">
                 IP
-              </div>  
+              </div>
             </div>
           )}
           {!collapsed && (
             <div>
               <h2 className={`font-bold ${darkMode ? 'text-white' : 'text-gray-800'} text-lg`}>Intern Portal</h2>
-              <p className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                {time.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
-              </p>
+              {time && (
+                <p className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                  {time.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
+                </p>
+              )}
             </div>
           )}
           {collapsed && (
@@ -95,86 +86,44 @@ export default function Sidebar({ onSelect }: SidebarProps) {
         {/* Navigation */}
         <nav className={`flex-grow ${collapsed ? 'px-2 py-8' : 'px-4 py-6'}`}>
           <ul className="space-y-2">
-            <li>
-              <button 
-                onClick={() => handleNavigation("home")}
-                className={`w-full flex items-center ${collapsed ? 'justify-center' : 'justify-start'} p-3 rounded-lg 
-                ${activePage === "home" 
-                  ? `${darkMode ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'}`
-                  : `${darkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'}`} 
-                transition-all group`}
-              >
-                <Home className={`${collapsed ? 'w-6 h-6' : 'w-5 h-5 mr-3'} 
-                  ${activePage === "home"
-                    ? "text-current"
-                    : `${darkMode ? 'text-gray-400' : 'text-gray-500'} group-hover:${darkMode ? 'text-white' : 'text-blue-600'}`}`} 
-                />
-                {!collapsed && <span className="font-medium">Home</span>}
-              </button>
-            </li>
-            <li>    
-              <button 
-                onClick={() => handleNavigation("profile")}
-                className={`w-full flex items-center ${collapsed ? 'justify-center' : 'justify-start'} p-3 rounded-lg 
-                ${activePage === "profile" 
-                  ? `${darkMode ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'}`
-                  : `${darkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'}`} 
-                transition-all group`}
-              >
-                <User className={`${collapsed ? 'w-6 h-6' : 'w-5 h-5 mr-3'} 
-                  ${activePage === "profile"
-                    ? "text-current"
-                    : `${darkMode ? 'text-gray-400' : 'text-gray-500'} group-hover:${darkMode ? 'text-white' : 'text-blue-600'}`}`} 
-                />
-                {!collapsed && <span className="font-medium">Profile</span>}
-              </button>
-            </li>
-            <li>
-              <button
-                onClick={() => handleNavigation("tasks")}
-                className={`w-full flex items-center ${collapsed ? 'justify-center' : 'justify-start'} p-3 rounded-lg 
-                ${activePage === "tasks" 
-                  ? `${darkMode ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'}`
-                  : `${darkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'}`} 
-                transition-all group`}
-              >
-                <Clipboard className={`${collapsed ? 'w-6 h-6' : 'w-5 h-5 mr-3'} 
-                  ${activePage === "tasks"
-                    ? "text-current"
-                    : `${darkMode ? 'text-gray-400' : 'text-gray-500'} group-hover:${darkMode ? 'text-white' : 'text-blue-600'}`}`} 
-                />
-                {!collapsed && (
-                  <div className="flex justify-between items-center w-full">
-                    <span className="font-medium">Tasks</span>
-                    <span className="bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                      3
+            {[
+              { id: "home", label: "Home", icon: Home },
+              { id: "profile", label: "Profile", icon: User },
+              { id: "tasks", label: "Tasks", icon: Clipboard },
+              { id: "resources", label: "Resources", icon: Book },
+            ].map(({ id, label, icon: Icon }) => (
+              <li key={id}>
+                <button
+                  onClick={() => handleNavigation(id)}
+                  className={`w-full flex items-center ${collapsed ? 'justify-center' : 'justify-start'} p-3 rounded-lg 
+                    ${activePage === id
+                      ? `${darkMode ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'}`
+                      : `${darkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'}`}
+                    transition-all group`}
+                >
+                  <Icon
+                    className={`${collapsed ? 'w-6 h-6' : 'w-5 h-5 mr-3'} ${
+                      activePage === id
+                        ? "text-current"
+                        : `${darkMode ? 'text-gray-400' : 'text-gray-500'} group-hover:${
+                            darkMode ? 'text-white' : 'text-blue-600'
+                          }`
+                    }`}
+                  />
+                  {!collapsed && <span className="font-medium">{label}</span>}
+                  {id === "tasks" && !collapsed && notifications > 0 && (
+                    <span className="ml-auto bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                      {notifications}
                     </span>
-                  </div>
-                )}
-                {collapsed && notifications > 0 && (
-                  <span className="absolute top-0 right-0 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
-                    {notifications}
-                  </span>
-                )}
-              </button>
-            </li>
-            <li>
-              <button 
-                onClick={() => handleNavigation("resources")} 
-                className={`w-full flex items-center ${collapsed ? 'justify-center' : 'justify-start'} p-3 rounded-lg 
-                ${activePage === "resources" 
-                  ? `${darkMode ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'}`
-                  : `${darkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'}`} 
-                transition-all group`}
-              >
-                <Book className={`${collapsed ? 'w-6 h-6' : 'w-5 h-5 mr-3'} 
-                  ${activePage === "resources"
-                    ? "text-current"
-                    : `${darkMode ? 'text-gray-400' : 'text-gray-500'} group-hover:${darkMode ? 'text-white' : 'text-blue-600'}`}`} 
-                />
-                {!collapsed && <span className="font-medium">Resources</span>}
-              </button>
-            </li>
+                  )}
+                  {id === "tasks" && collapsed && notifications > 0 && (
+                    <span className="absolute top-0 right-0 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
+                      {notifications}
+                    </span>
+                  )}
+                </button>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>
