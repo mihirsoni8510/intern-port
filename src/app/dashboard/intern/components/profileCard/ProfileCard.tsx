@@ -9,7 +9,7 @@ import { ProfileData } from "../type";
 
 const ProfileCard = () => {
   const { user: authUser, loading: authLoading } = useUser();
-
+  
   const [profileData, setProfileData] = useState<ProfileData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -23,9 +23,9 @@ const ProfileCard = () => {
         const { data, error } = await supabase
           .from("profiles")
           .select("*")
-          .eq("id", authUser?.id || "")
+          .eq("id", authUser?.id)
           .single();
-
+        console.log('data', data)
         if (error) throw error;
         
         // Ensure email is set from authUser if not present in profile data
