@@ -7,43 +7,59 @@ import ProfileDisplay from "./profileDisplay";
 import EditProfileForm from "./editProfileData";
 import { ProfileData } from "../type";
 
-const ProfileCard = () => {
+interface ProfileCardProps {
+  serverProfile?: ProfileData; 
+}
+
+const ProfileCard: React.FC<ProfileCardProps> = ({ serverProfile }) => {
   const { user: authUser, loading: authLoading } = useUser();
   
-  const [profileData, setProfileData] = useState<ProfileData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [profileData, setProfileData] = useState<ProfileData | null>(serverProfile || null);
+  const [loading, setLoading] = useState(!serverProfile); // Only set to loading if no server profile
   const [error, setError] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
-    if (!authUser || authLoading) return;
-    async function fetchUserProfile() {
-      try {
-        setLoading(true);
-        const { data, error } = await supabase
-          .from("profiles")
-          .select("*")
-          .eq("id", authUser?.id)
-          .single();
-        console.log('data', data)
-        if (error) throw error;
-        
-        // Ensure email is set from authUser if not present in profile data
-        const profileWithEmail = {
-          ...data,
-          email: data.email || authUser?.email,
-        };
-        
-        setProfileData(profileWithEmail);
-        setError(null); // clear any previous error
-      } catch (err) {
-        setError(error);
-      } finally {
-        setLoading(false);
-      }
+  
+    if (serverProfile) {
+      setProfileData(serverProfile);
+      setLoading(false);
+      return;
     }
-    fetchUserProfile();
-  }, [authUser, authLoading]);
+
+    // Only fetch from client if we don't have server data
+    // if (!authUser || authLoading) return;
+    
+    // async function fetchUserProfile() {
+    //   try {
+    //     setLoading(true);
+    //     const { data, error } = await supabase
+    //       .from("profiles")
+    //       .select("*")
+    //       .eq("id", authUser?.id)
+    //       .single();
+        
+    //     console.log('data', data);
+        
+    //     if (error) throw error;
+        
+    //     // Ensure email is set from authUser if not present in profile data
+    //     const profileWithEmail = {
+    //       ...data,
+    //       // email: data.email || authUser?.email,
+    //     };
+        
+    //     setProfileData(profileWithEmail);
+    //     setError(null); // clear any previous error
+    //   } catch (err) {
+    //     setError(error);
+    //   } finally {
+    //     setLoading(false);
+    //   }
+    // }
+    
+    // fetchUserProfile();
+  }, [authUser, authLoading, serverProfile]);
 
   if (loading) {
     return (
@@ -56,7 +72,7 @@ const ProfileCard = () => {
       // Ensure the email is included in the update
       const dataToUpdate = {
         ...updatedData,
-        email: updatedData.email || (authUser?.email || ""),
+        // email: updatedData.email || (authUser?.email),
       };
       
       const { data, error } = await supabase

@@ -57,7 +57,7 @@ export async function signup(prevState: any, formData: FormData) {
     ]);
 
   if (insertError) {
-    console.error("Insert Error:", insertError.message);
+    // console.error("Insert Error:", insertError.message);
     return { message: insertError.message };
   }
 

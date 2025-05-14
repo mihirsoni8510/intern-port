@@ -1,79 +1,66 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
-import { createMiddlewareClient } from "@supabase/auth-helpers-nextjs";
+// middleware.ts
+import { createMiddlewareClient } from '@supabase/auth-helpers-nextjs';
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
 
-export async function middleware(request: NextRequest) {
-  const response = NextResponse.next();
-  const supabase = createMiddlewareClient({ req: request, res: response });
+export async function middleware(req: NextRequest) {
+  const res = NextResponse.next();
+  const supabase = createMiddlewareClient({ req, res });
 
-  // Refresh session if possible
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
+  // Refresh session
+  const { data: { session } } = await supabase.auth.getSession();
 
-  // Public routes that don't require authentication
-  const publicRoutes = ["/signin", "/signup", "/forgot-password"];
-  const isPublicRoute = publicRoutes.some(
-    (route) =>
-      request.nextUrl.pathname === route ||
-      request.nextUrl.pathname.startsWith(`${route}/`)
+  // Define public routes
+  const publicRoutes = ['/signin', '/signup', '/forgot-password'];
+  const isPublicRoute = publicRoutes.some(route =>
+    req.nextUrl.pathname === route || req.nextUrl.pathname.startsWith(`${route}/`)
   );
 
-  // If accessing a public route, allow access
+  // Allow access to public routes
   if (isPublicRoute) {
-    return response;
+    return res;
   }
 
-  // If no session, redirect to login
+  // If no session and accessing a protected route, redirect to signin
   if (!session) {
-    const redirectUrl = new URL("/signin", request.url);
+    const redirectUrl = new URL('/signin', req.url);
     return NextResponse.redirect(redirectUrl);
   }
 
-  // Fetch user data to get role
-  // const { data: userData, error } = await supabase
-  //   .from("users")
-  //   .select("role")
-  //   .eq("id", session.user.id)
-  //   .single();
+  // Fetch user to check roles
+  const { data: { user } } = await supabase.auth.getUser();
 
-    
-  const { data:user  } = await supabase.auth.getUser()
-  console.log(user)
+  // If user metadata or role is missing, redirect to general dashboard
+  const role = user?.user_metadata?.role || 'authenticated'; // fallback to default
 
-  // const userRole = user.role;
-  // const pathname = request.nextUrl.pathname;
+  const pathname = req.nextUrl.pathname;
 
-  // // Admin routes protection
-  // if (pathname.startsWith("/dashboard/admin")) {
-  //   if (userRole !== "admin" && userRole !== "super-admin") {
-  //     // If not admin, redirect to appropriate dashboard
-  //     if (userRole === "authenticated") {
-  //       return NextResponse.redirect(new URL("/dashboard/intern", request.url));
-  //     } else {
-  //       return NextResponse.redirect(new URL("/dashboard", request.url));
-  //     }
-  //   }
-  // }
+  // Admin route protection
+  if (pathname.startsWith('/dashboard/admin')) {
+    if (role !== 'admin' && role !== 'super-admin') {
+      if (role === 'authenticated') {
+        return NextResponse.redirect(new URL('/dashboard/intern', req.url));
+      } else {
+        return NextResponse.redirect(new URL('/dashboard', req.url));
+      }
+    }
+  }
 
-  // // Intern routes protection
-  // if (pathname.startsWith("/dashboard/intern")) {
-  //   if (
-  //     userRole !== "authenticated" &&
-  //     userRole !== "admin" &&
-  //     userRole !== "super-admin"
-  //   ) {
-  //     // If not intern or higher, redirect to general dashboard
-  //     return NextResponse.redirect(new URL("/dashboard", request.url));
-  //   }
-  // }
+  // Intern route protection
+  if (pathname.startsWith('/dashboard/intern')) {
+    if (!['authenticated', 'admin', 'super-admin'].includes(role)) {
+      return NextResponse.redirect(new URL('/dashboard', req.url));
+    }
+  }
 
-  return response;
+  return res;
 }
 
 export const config = {
   matcher: [
-    // Match all routes except static files, api routes, and _next
-    "/((?!api|_next/static|_next/image|favicon.ico).*)",
+    '/dashboard/:path*',
+    '/intern/:path*',
+    '/admin/:path*',
+    '/((?!api|_next/static|_next/image|favicon.ico).*)',
   ],
 };

@@ -1,32 +1,39 @@
-// For App Router
+// src/app/api/auth/[...nextauth]/route.ts or similar path
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import { createRouteHandlerClient } from '@supabase/auth-helpers-nextjs';
+import { cookies } from 'next/headers';
 
 export async function GET() {
   try {
-    // Check if user has a valid session token
-    const sessionCookies = await cookies();
-    const sessionToken = sessionCookies.get("session-token")?.value;
+   
+    const supabase = createRouteHandlerClient({ cookies });
     
-    if (!sessionToken) {
-      // No token found, return no user
+ 
+    const { data: { session }, error } = await supabase.auth.getSession();
+    
+    if (error) {
+      console.error("Session error:", error);
+      return NextResponse.json({ user: null, error: error.message }, { status: 401 });
+    }
+    
+    if (!session) {
+     
       return NextResponse.json({ user: null });
     }
     
-    // In a real application, you would validate the token and fetch user data
-    // For example:
-    // const user = await validateSessionToken(sessionToken);
-    
-    // For now, we'll return mock data if there's any session token
+  
     return NextResponse.json({
       user: {
-        id: "user123",
-        email: "user@example.com",
-        role: "authenticated"
+        id: session.user.id,
+        email: session.user.email,
+        role: session.user.user_metadata?.role || "authenticated"
       }
     });
   } catch (error) {
-    console.error("Session error:", error);
-    return NextResponse.json({ user: null, error: "Failed to get session" }, { status: 500 });
+    console.error("Session handler error:", error);
+    return NextResponse.json(
+      { user: null, error: "Failed to get session" }, 
+      { status: 500 }
+    );
   }
 }

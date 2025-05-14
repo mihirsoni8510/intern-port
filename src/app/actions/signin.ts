@@ -16,17 +16,17 @@ export async function signin(prevState: any, formData: FormData) {
   const supabase = createServerActionClient({ cookies: () => cookieStore });
 
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-  console.log('data', data)
+  // console.log('data', data)
   if (error) {
     console.error("Login failed:", error.message);
     return { message: error.message };
   }
 
   const userRole = data?.user?.role;
-  console.log('userRole', userRole)
+  // console.log('userRole', userRole)
 
   if (!userRole) {
-    console.warn("User role not found in metadata. Redirecting to default dashboard.");
+    // console.warn("User role not found in metadata. Redirecting to default dashboard.");
     redirect("/dashboard");
   }
 

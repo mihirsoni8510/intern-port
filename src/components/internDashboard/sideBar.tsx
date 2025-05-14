@@ -25,7 +25,7 @@ export default function Sidebar({ onSelect }: SidebarProps) {
   }, []);
 
   // Handle navigation and active state
-  const handleNavigation = (page) => {
+  const handleNavigation = (page: string): void => {
     setActivePage(page);
     onSelect?.(page);
   };
@@ -33,7 +33,7 @@ export default function Sidebar({ onSelect }: SidebarProps) {
  
 
   // Format time for the clock
-  const formatTime = (date) => {
+  const formatTime = (date: Date): string => {
     return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   };
 
