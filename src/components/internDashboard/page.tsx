@@ -1,6 +1,6 @@
 "use client";
 
-import ProfileCard from "@/app/dashboard/intern/components/profileCard/profileCard";
+import ProfileCard from "@/app/dashboard/intern/components/profileCard/ProfileCard";
 import TaskList from "@/app/dashboard/intern/components/taskList/taskList";
 import Sidebar from "@/components/internDashboard/sideBar";
 import { useState } from "react";
