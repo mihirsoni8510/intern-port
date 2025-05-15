@@ -64,7 +64,7 @@ export default function InternDashboard({ profile }: InternDashboardProps) {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
                 <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
                   <h2 className="text-lg font-semibold mb-4">Recent Tasks</h2>
-                  {/* <TaskList /> */}
+                  <TaskList />
                 </div>
 
                 <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
@@ -92,7 +92,7 @@ export default function InternDashboard({ profile }: InternDashboardProps) {
                 </p>
               </div>
               <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-                {/* <TaskList /> */}
+                <TaskList />
               </div>
             </>
           )}
