@@ -10,6 +10,7 @@ interface InternDashboardProps {
   profile: ProfileData;
 }
 
+
 export default function InternDashboard({ profile }: InternDashboardProps) {
   const [selectedPage, setSelectedPage] = useState("home");
 
