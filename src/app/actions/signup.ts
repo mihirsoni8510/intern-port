@@ -44,19 +44,16 @@ export async function signup(prevState: any, formData: FormData) {
   }
 
   // Optional: insert into custom `users` table
-  const { error: insertError } = await supabase
-    .from("users")
-    .insert([
-      {
-        id: userId,
-        email,
-        role: "authenticated",
-        created_at: new Date().toISOString(),
-      },
-    ]);
+  const { error: insertError } = await supabase.from("users").insert([
+    {
+      id: userId,
+      email,
+      role: "authenticated",
+      created_at: new Date().toISOString(),
+    },
+  ]);
 
   if (insertError) {
-    // console.error("Insert Error:", insertError.message);
     return { message: insertError.message };
   }
 

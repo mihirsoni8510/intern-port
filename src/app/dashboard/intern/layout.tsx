@@ -8,7 +8,6 @@ export default function InternLayout({ children }: { children: ReactNode }) {
     <div>
       <Navbar />
       <div className="flex">
- 
         <main className="flex-1 p-8">{children}</main>
       </div>
     </div>

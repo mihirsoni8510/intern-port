@@ -1,13 +1,13 @@
 "use client";
 
 import ProfileCard from "@/app/dashboard/intern/components/profileCard/profileCard";
-import TaskList from "@/app/dashboard/intern/components/taskList/taskList"
+import TaskList from "@/app/dashboard/intern/components/taskList/taskList";
 import Sidebar from "@/components/internDashboard/sideBar";
 import { useState } from "react";
 import { ProfileData } from "@/app/dashboard/intern/components/type";
 
 interface InternDashboardProps {
-  profile: ProfileData
+  profile: ProfileData;
 }
 
 export default function InternDashboard({ profile }: InternDashboardProps) {
@@ -15,7 +15,7 @@ export default function InternDashboard({ profile }: InternDashboardProps) {
 
   return (
     <div className="flex h-screen bg-gray-50">
-      <Sidebar onSelect={setSelectedPage} />
+      <Sidebar onSelect={setSelectedPage} serverProfile={profile} />
 
       <main className="flex-grow p-8 ">
         <div className="max-w-7xl mx-auto">
@@ -68,7 +68,6 @@ export default function InternDashboard({ profile }: InternDashboardProps) {
                 </div>
 
                 <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
-                  {/* <h2 className="text-lg font-semibold mb-4">My Profile</h2> */}
                   <ProfileCard serverProfile={profile} />
                 </div>
               </div>
@@ -77,11 +76,9 @@ export default function InternDashboard({ profile }: InternDashboardProps) {
 
           {selectedPage === "profile" && (
             <>
-              <div className="mb-4">
-                
-              </div>
+              <div className="mb-4"></div>
               <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-              <ProfileCard serverProfile={profile} />
+                <ProfileCard serverProfile={profile} />
               </div>
             </>
           )}

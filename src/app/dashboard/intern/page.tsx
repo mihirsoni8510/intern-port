@@ -11,7 +11,7 @@ export default async function InternPage() {
     data: { user },
     error: userError,
   } = await supabase.auth.getUser();
-  // console.log(user, "data");
+ 
 
   if (userError || !user) {
     console.error("User validation error:", userError);
@@ -29,7 +29,7 @@ export default async function InternPage() {
 
     return <div>Error loading profile: {profileError.message}</div>;
   }
-    // Explicitly match user.id and profile.id
+  // Explicitly match user.id and profile.id
   if (profile.id !== user.id) {
     console.error("User ID does not match Profile ID");
     redirect("/login");

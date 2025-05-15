@@ -10,39 +10,40 @@ export async function middleware(req: NextRequest) {
   // Refresh session
   const { data: { session } } = await supabase.auth.getSession();
 
-  // Define public routes
+  // Public routes
   const publicRoutes = ['/signin', '/signup', '/forgot-password'];
   const isPublicRoute = publicRoutes.some(route =>
     req.nextUrl.pathname === route || req.nextUrl.pathname.startsWith(`${route}/`)
   );
 
-  // Allow access to public routes
   if (isPublicRoute) {
     return res;
   }
 
-  // If no session and accessing a protected route, redirect to signin
+  // If not logged in, redirect to signin
   if (!session) {
-    const redirectUrl = new URL('/signin', req.url);
-    return NextResponse.redirect(redirectUrl);
+    return NextResponse.redirect(new URL('/signin', req.url));
   }
 
-  // Fetch user to check roles
+  // Get user
   const { data: { user } } = await supabase.auth.getUser();
-
-  // If user metadata or role is missing, redirect to general dashboard
-  const role = user?.user_metadata?.role || 'authenticated'; // fallback to default
+  const role = user?.role || 'authenticated';
 
   const pathname = req.nextUrl.pathname;
+
+  // Role-based redirects
+  if (pathname === '/dashboard') {
+    if (role === 'admin' || role === 'super-admin') {
+      return NextResponse.redirect(new URL('/dashboard/admin', req.url));
+    } else if (role === 'authenticated') {
+      return NextResponse.redirect(new URL('/dashboard/intern', req.url));
+    }
+  }
 
   // Admin route protection
   if (pathname.startsWith('/dashboard/admin')) {
     if (role !== 'admin' && role !== 'super-admin') {
-      if (role === 'authenticated') {
-        return NextResponse.redirect(new URL('/dashboard/intern', req.url));
-      } else {
-        return NextResponse.redirect(new URL('/dashboard', req.url));
-      }
+      return NextResponse.redirect(new URL('/dashboard/intern', req.url));
     }
   }
 

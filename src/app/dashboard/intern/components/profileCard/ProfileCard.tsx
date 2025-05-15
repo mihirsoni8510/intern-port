@@ -84,7 +84,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ serverProfile }) => {
       <EditProfileForm
         profileData={{
           ...profileData,
-          email: profileData.email || authUser.email || "",
+          email: profileData.email || (authUser?.email ?? ""),
         }}
         onSubmit={handleSaveProfile}
         onCancel={() => setIsEditing(false)}
@@ -97,8 +97,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ serverProfile }) => {
       {profileData && (
         <ProfileDisplay
           serverProfile={profileData}
-          // serverProfile={serverProfile}
-          authUser={authUser}
+          authUser={authUser ?? { email: "" }}
           onEdit={() => setIsEditing(true)}
         />
       )}

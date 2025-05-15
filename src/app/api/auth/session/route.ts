@@ -20,7 +20,7 @@ export async function GET() {
       user: {
         id: session.user.id,
         email: session.user.email,
-        role: session.user?.role || "authenticated"
+        role: session.user?.role,
       }
     });
     

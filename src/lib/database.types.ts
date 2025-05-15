@@ -1,5 +1,3 @@
-// lib/database.types.ts
-
 export type Json =
   | string
   | number
@@ -16,19 +14,19 @@ export interface Database {
           id: string;
           email: string;
           created_at: string;
-          role:string;
+          role: string;
         };
         Insert: {
           id?: string;
           email: string;
           created_at?: string;
-          role:string;
+          role: string;
         };
         Update: {
           id?: string;
           email?: string;
           created_at?: string;
-          role:string;
+          role: string;
         };
       };
       // Add other tables here
