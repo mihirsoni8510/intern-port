@@ -17,18 +17,20 @@ export async function createClient() {
     supabaseKey,
     {
       cookies: {
-        get: (name) => {
-          const cookie = cookieStore.get(name);
-          return cookie?.value;
+        // Use the new cookie methods as per the deprecation warning
+        getAll: () => {
+          return cookieStore.getAll().map(cookie => ({
+            name: cookie.name,
+            value: cookie.value,
+          }));
         },
-        set: (name, value, options) => {
-          // This is ignored in RSCs but needed for the type
-          cookieStore.set(name, value, options);
+        setAll: (cookies) => {
+          // This function is ignored in RSCs but needed for the type
+          cookies.forEach(cookie => {
+            cookieStore.set(cookie.name, cookie.value, cookie.options);
+          });
         },
-        remove: (name, options) => {
-          // This is ignored in RSCs but needed for the type
-          cookieStore.set(name, '', { ...options, maxAge: 0 });
-        },
+        // The deprecated methods can be removed
       },
     }
   );
