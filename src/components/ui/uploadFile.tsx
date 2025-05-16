@@ -1,14 +1,11 @@
-import { createClient } from "@/utils/auth-helpers/client";
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
 import { cookies } from "next/headers";
 
 export async function uploadFile(file: File) {
-  // const supabase = await createClient();
   const supabase = createClientComponentClient();
 
   const { data: userData, error: userError } = await supabase.auth.getUser();
 
-  console.log(userData, "uf");
   const user = userData.user;
 
   if (userError) {

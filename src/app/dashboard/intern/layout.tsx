@@ -6,9 +6,9 @@ import React, { ReactNode } from "react";
 export default function InternLayout({ children }: { children: ReactNode }) {
   return (
     <div>
-      <Navbar />
+      {/* <Navbar /> */}
       <div className="flex">
-        <main className="flex-1 p-8">{children}</main>
+        <main className="flex-1 ">{children}</main>
       </div>
     </div>
   );

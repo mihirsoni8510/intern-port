@@ -144,11 +144,10 @@ const TaskList = () => {
 
   const updateTask = (index: number, field: keyof InternTask, value: any) => {
     const updatedTasks = [...tasks];
-    // console.log('tasks', tasks)
-    // console.log('value', value)
+
     updatedTasks[index] = { ...updatedTasks[index], [field]: value };
     setTasks(updatedTasks);
-    // console.log('updatedTasks', updatedTasks)
+
     setHasUnsavedChanges(true);
   };
 
@@ -168,10 +167,10 @@ const TaskList = () => {
   const filteredTasks = tasks.filter(
     (task) => filterStatus === "all" || task.status === filterStatus
   );
-  
+
   const handleFileChnage = async (
     event: React.ChangeEvent<HTMLInputElement>,
-    setFieldValue: (field: string,value: any) => void,
+    setFieldValue: (field: string, value: any) => void,
     fieldName: string,
     setImageState: React.Dispatch<React.SetStateAction<File | null>>
   ) => {
@@ -293,8 +292,8 @@ const TaskList = () => {
                     )}
                     {task.zipFileUrl && (
                       <div className="flex items-center">
-                        <MapPin size={14} className="mr-1" />
-                        <span>{task.zipFileUrl}</span>
+                        {/* <MapPin size={14} className="mr-1" /> */}
+                        {/* <span>{task.zipFileUrl}</span> */}
                       </div>
                     )}
                   </div>
@@ -416,7 +415,7 @@ const TaskList = () => {
                         placeholder="Enter location zip code"
                         className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                       /> */}
-                       <FileUpload 
+                      <FileUpload
                         onFileSelect={(url) => handleFileSelect(index, url)}
                         url={task.zipFileUrl}
                         maxSizeMB={50}

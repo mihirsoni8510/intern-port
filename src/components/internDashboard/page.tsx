@@ -76,10 +76,23 @@ export default function InternDashboard({ profile }: InternDashboardProps) {
 
           {selectedPage === "profile" && (
             <>
-              <div className="mb-4"></div>
+             <div className="mb-8">
+                <h1 className="text-3xl font-bold text-gray-800">My Profile</h1>
+                <p className="text-gray-500 mt-1">
+                  Show and Edit your profile details
+                </p>
+              </div>
               <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
                 <ProfileCard serverProfile={profile} />
               </div>
+
+
+              {/* <div className="mb-4"> */}              
+              {/* <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
+                  <h1 className="text-3xl font-bold text-gray-800">My Profile</h1>
+                <ProfileCard serverProfile={profile} />
+              </div> */}
+              {/* </div> */}
             </>
           )}
 
