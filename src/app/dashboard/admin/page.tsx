@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 export default async function AdminDashboardPage() {
-  const supabase = createServerComponentClient({ cookies: () => cookies() });
+  const supabase = createServerComponentClient({ cookies: () => cookies()});
 
   const { data, error } = await supabase.auth.getUser();
 

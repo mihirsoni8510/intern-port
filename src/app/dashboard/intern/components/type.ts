@@ -10,11 +10,11 @@ export interface ProfileData {
   }
   
 
-export interface TaskData {
-  title?: string;
-  description?: string;
-  status?: string;
-  priority?: string;
-  due_Date?: string;
-  task?: string[];
-} 
+// export interface TaskData {
+//   title?: string;
+//   description?: string;
+//   status?: string;
+//   priority?: string;
+//   due_Date?: string;
+//   task?: string[];
+// } 

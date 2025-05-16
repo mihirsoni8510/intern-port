@@ -9,6 +9,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { ProfileData } from "@/app/dashboard/intern/components/type";
+import { Router } from "next/router";
 
 interface SidebarProps {
   onSelect?: (page: string) => void;
@@ -31,6 +32,10 @@ export default function Sidebar({ onSelect, serverProfile }: SidebarProps) {
   const handleNavigation = (page: string): void => {
     setActivePage(page);
     onSelect?.(page);
+  };
+
+  const handleLogout =() => {
+     
   };
 
   return (
@@ -185,6 +190,26 @@ export default function Sidebar({ onSelect, serverProfile }: SidebarProps) {
             ))}
           </ul>
         </nav>
+               {/* Logout Button */}
+        <div className={`${collapsed ? "px-2 pb-6" : "px-4 pb-6"}`}>
+          <button
+            onClick={handleLogout}
+            className={`w-full flex items-center ${
+              collapsed ? "justify-center" : "justify-start"
+            } p-3 rounded-lg ${
+              darkMode
+                ? "text-gray-300 hover:bg-red-700 hover:text-white"
+                : "text-gray-700 hover:bg-red-50 hover:text-red-600"
+            } transition-all group`}
+          >
+            {/* <LogOut
+              className={`${collapsed ? "w-6 h-6" : "w-5 h-5 mr-3"} ${
+                darkMode ? "text-gray-400" : "text-gray-500"
+              } group-hover:${darkMode ? "text-white" : "text-red-600"}`}
+            /> */}
+            {!collapsed && <span className="font-medium">Logout</span>}
+          </button>
+        </div>
       </div>
     </aside>
   );

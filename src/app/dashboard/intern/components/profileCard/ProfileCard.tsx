@@ -21,44 +21,6 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ serverProfile }) => {
   const [error, setError] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
 
-  // useEffect(() => {
-  //   // If serverProfile is available, use it
-  //   if (serverProfile) {
-  //     setProfileData(serverProfile);
-  //     setLoading(false);
-  //     return;
-  //   }
-
-  //   // Wait for auth to load
-  //   if (authLoading || !authUser) return;
-
-  //   // async function fetchUserProfile() {
-  //   //   try {
-  //   //     setLoading(true);
-  //   //     const { data, error } = await supabase
-  //   //       .from("profiles")
-  //   //       .select("*")
-  //   //       .eq("id", authUser.id)
-  //   //       .single();
-
-  //   //     if (error) throw error;
-
-  //   //     setProfileData({
-  //   //       ...data,
-  //   //       email: data.email || authUser.email, // fallback to auth email
-  //   //     });
-  //   //     setError(null);
-  //   //   } catch (err: any) {
-  //   //     console.error("Failed to load profile:", err.message);
-  //   //     setError("Failed to load profile.");
-  //   //   } finally {
-  //   //     setLoading(false);
-  //   //   }
-  //   // }
-
-  //   // fetchUserProfile();
-  // }, [authUser, authLoading, serverProfile]);
-
   const handleSaveProfile = async (updatedData: ProfileData) => {
     try {
       const dataToUpdate = {

@@ -15,6 +15,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
+import FileUpload from "@/components/ui/upload";
 
 type InternTask = {
   projectName: string;
@@ -23,7 +24,7 @@ type InternTask = {
   startDate: string;
   endDate: string;
   duration: string;
-  zipCode: string;
+  zipFileUrl: string;
   status: "completed" | "in-progress" | "pending";
   priority: "high" | "medium" | "low";
 };
@@ -126,7 +127,7 @@ const TaskList = () => {
         startDate: currentDate,
         endDate: "",
         duration: "1 week",
-        zipCode: "",
+        zipFileUrl: "",
         status: "pending",
         priority: "medium",
       },
@@ -143,8 +144,11 @@ const TaskList = () => {
 
   const updateTask = (index: number, field: keyof InternTask, value: any) => {
     const updatedTasks = [...tasks];
+    // console.log('tasks', tasks)
+    // console.log('value', value)
     updatedTasks[index] = { ...updatedTasks[index], [field]: value };
     setTasks(updatedTasks);
+    // console.log('updatedTasks', updatedTasks)
     setHasUnsavedChanges(true);
   };
 
@@ -164,9 +168,38 @@ const TaskList = () => {
   const filteredTasks = tasks.filter(
     (task) => filterStatus === "all" || task.status === filterStatus
   );
+  
+  const handleFileChnage = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+    setFieldValue: (field: string,value: any) => void,
+    fieldName: string,
+    setImageState: React.Dispatch<React.SetStateAction<File | null>>
+  ) => {
+    const file = event.target.files?.[0] || null;
+    setImageState(file);
+    setFieldValue(fieldName, file);
+  };
 
   if (loading) {
     return <div className="flex justify-center p-8">Loading your tasks...</div>;
+  }
+
+  function setFieldValue(field: string, value: any) {
+    // Only handle "zip_file_url" for now, as that's the only usage in this component
+    if (field === "zip_file_url") {
+      // Find the currently expanded task index
+      const expandedIndex = Object.keys(expandedTasks).find(
+        (key) => expandedTasks[Number(key)]
+      );
+      if (expandedIndex !== undefined) {
+        updateTask(Number(expandedIndex), "zipFileUrl", value);
+      }
+    }
+  }
+
+  function handleFileSelect(index: number, url: string | null): void {
+    updateTask(index, "zipFileUrl", url || "");
+    // console.log('url', url)
   }
 
   return (
@@ -258,10 +291,10 @@ const TaskList = () => {
                         <span>{task.duration}</span>
                       </div>
                     )}
-                    {task.zipCode && (
+                    {task.zipFileUrl && (
                       <div className="flex items-center">
                         <MapPin size={14} className="mr-1" />
-                        <span>{task.zipCode}</span>
+                        <span>{task.zipFileUrl}</span>
                       </div>
                     )}
                   </div>
@@ -372,16 +405,21 @@ const TaskList = () => {
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Zip Code
+                        Zip File
                       </label>
-                      <input
+                      {/* <input
                         type="text"
-                        value={task.zipCode}
+                        value={task.zipFileUrl}
                         onChange={(e) =>
                           updateTask(index, "zipCode", e.target.value)
                         }
                         placeholder="Enter location zip code"
                         className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      /> */}
+                       <FileUpload 
+                        onFileSelect={(url) => handleFileSelect(index, url)}
+                        url={task.zipFileUrl}
+                        maxSizeMB={50}
                       />
                     </div>
 

@@ -1,45 +1,55 @@
-// import { createClient } from "@/utils/auth-helpers/client";
+import { createClient } from "@/utils/auth-helpers/client";
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import { cookies } from "next/headers";
 
-// export async function uploadFile(file: File) {
-//   const supabase = await createClient();
-//   const { data: userData, error: userError } = await supabase.auth.getSession();
-//   const user = userData.session?.user;
+export async function uploadFile(file: File) {
+  // const supabase = await createClient();
+  const supabase = createClientComponentClient();
 
-//   if (!user) {
-//     throw new Error("User not authenticated");
-//   }
+  const { data: userData, error: userError } = await supabase.auth.getUser();
 
-//   const fileName = `${user.id}/-${file.name}`;
-//   const { data, error: uploadError } = await supabase.storage
-//     .from("document")
-//     .upload(fileName, file);
+  console.log(userData, "uf");
+  const user = userData.user;
 
-//   if (uploadError) {
-//     return {
-//       url: null,
-//       error: {
-//         bucketError: uploadError,
-//       },
-//     };
-//   }
+  if (userError) {
+    console.error("Error fetching user:", userError);
+  }
 
-//   const path = data?.path;
-//   const { data: PublicUrl } = supabase.storage
-//     .from("document")
-//     .getPublicUrl(path as string);
+  if (!user) {
+    throw new Error("User not authenticated");
+  }
 
-//   if (PublicUrl?.publicUrl) {
-//     return {
-//       url: PublicUrl.publicUrl,
-//       error: null,
-//     };
-//   } else {
-//     return {
-//       url: null,
-//       error: {
-//         bucketError: null,
-//         PublicUrlError: new Error("Failed to retrieve public URL"),
-//       },
-//     };
-//   }
-// }
+  const fileName = `${user.id}/${file.name}`;
+  const { data, error: uploadError } = await supabase.storage
+    .from("document")
+    .upload(fileName, file);
+
+  if (uploadError) {
+    return {
+      url: null,
+      error: {
+        bucketError: uploadError,
+      },
+    };
+  }
+
+  const path = data?.path;
+  const { data: PublicUrl } = supabase.storage
+    .from("document")
+    .getPublicUrl(path as string);
+
+  if (PublicUrl?.publicUrl) {
+    return {
+      url: PublicUrl.publicUrl,
+      error: null,
+    };
+  } else {
+    return {
+      url: null,
+      error: {
+        bucketError: null,
+        PublicUrlError: new Error("Failed to retrieve public URL"),
+      },
+    };
+  }
+}
