@@ -32,7 +32,7 @@ export async function signin(prevState: any, formData: FormData) {
     redirect("/dashboard");
   }
 
-  if (userRole === "admin") {
+  if (userRole === "super-admin") {
     redirect("/dashboard/admin");
   } else if (userRole === "authenticated") {
     redirect("/dashboard/intern");

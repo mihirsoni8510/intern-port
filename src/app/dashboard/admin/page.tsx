@@ -31,7 +31,7 @@ export default async function AdminDashboardPage() {
   
   const { data: userData, error: userError } = await supabase.auth.getUser();
   // console.log(userData,'getuser')
-  if (!userData.user || !userData.user.role || userData.user.role !== "admin") {
+  if (!userData.user || !userData.user.role || userData.user.role !== "super-admin") {
     return redirect("/dashboard/intern");
   }
 

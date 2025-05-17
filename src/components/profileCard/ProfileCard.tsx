@@ -15,7 +15,7 @@ interface ProfileCardProps {
 }
 
 const ProfileCard: React.FC<ProfileCardProps> = ({ 
-  serverProfile, 
+  serverProfile,     
   showEditButton = false 
 }) => {
   const { user: authUser, loading: authLoading } = useUser();
@@ -41,6 +41,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
       if (error) throw error;
 
       setProfileData(dataToUpdate);
+
       setIsEditing(false);
     } catch (err: any) {
       throw err;
