@@ -1,5 +1,5 @@
-import React from "react";
-import { ProfileData } from "../type";
+
+import { ProfileData } from "@/utils/type";
 import { UserIcon, BriefcaseIcon, BuildingOfficeIcon, AcademicCapIcon, CalendarIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
 
 interface ProfileDisplayProps {

@@ -60,3 +60,4 @@ export async function signup(prevState: any, formData: FormData) {
   // Redirect to sign-in page
   redirect("/signin?signup=success");
 }
+

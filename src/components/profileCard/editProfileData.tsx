@@ -1,14 +1,16 @@
 "use client";
 
 import { Formik, Form, Field, ErrorMessage } from "formik";
-import { ProfileSchema } from "../schema";
-import { ProfileData } from "../type";
+
+
 import React, { useState } from "react";
 import { 
   UserIcon, BriefcaseIcon, BuildingOfficeIcon, 
   AcademicCapIcon, CalendarIcon, EnvelopeIcon,
   TagIcon, DocumentTextIcon
 } from "@heroicons/react/24/outline";
+import { ProfileData } from "@/utils/type";
+import { ProfileSchema } from "@/utils/schema";
 
 interface EditProfileFormProps {
   profileData: ProfileData;

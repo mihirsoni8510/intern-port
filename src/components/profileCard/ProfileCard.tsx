@@ -6,7 +6,8 @@ import supabase from "@/lib/supabaseClient";
 import useUser from "@/utils/hooks/useUser";
 import ProfileDisplay from "./profileDisplay";
 import EditProfileForm from "./editProfileData";
-import { ProfileData } from "../type";
+import { ProfileData } from "@/utils/type";
+
 
 interface ProfileCardProps {
   serverProfile?: ProfileData;
