@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import { signup } from "../actions/signup";
 
 export default function SignupPage() {
-  const [state, formAction] = useFormState(signup, { message: "" });
+  const [state, formAction] = useActionState(signup, { message: "" });
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
