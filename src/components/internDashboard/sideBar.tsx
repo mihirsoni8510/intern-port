@@ -9,7 +9,8 @@ import {
   ChevronRight,
   LogOut
 } from "lucide-react";
-import { ProfileData } from "@/app/dashboard/intern/components/type";
+import { ProfileData } from "@/utils/type";
+
 
 interface SidebarProps {
   onSelect?: (page: string) => void;
