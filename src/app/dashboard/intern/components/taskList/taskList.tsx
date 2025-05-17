@@ -29,7 +29,14 @@ type InternTask = {
   priority: "high" | "medium" | "low";
 };
 
-const TaskList = () => {
+interface TaskListProps {
+  // Add a showControls prop to optionally hide controls
+  showControls?: boolean;
+  // Add a limit prop to limit the number of tasks shown on dashboard
+  limit?: number;
+}
+
+const TaskList = ({ showControls = true, limit }: TaskListProps) => {
   const { user } = useUser();
   const [loading, setLoading] = useState(true);
   const [tasks, setTasks] = useState<InternTask[]>([]);
@@ -164,90 +171,73 @@ const TaskList = () => {
     setExpandedTasks((prev) => ({ ...prev, [index]: !prev[index] }));
   };
 
-  const filteredTasks = tasks.filter(
+  // Apply both filtering and limiting if needed
+  let filteredTasks = tasks.filter(
     (task) => filterStatus === "all" || task.status === filterStatus
   );
+  
+  // Limit the number of tasks if the limit prop is provided
+  if (limit && limit > 0) {
+    filteredTasks = filteredTasks.slice(0, limit);
+  }
 
-  const handleFileChnage = async (
-    event: React.ChangeEvent<HTMLInputElement>,
-    setFieldValue: (field: string, value: any) => void,
-    fieldName: string,
-    setImageState: React.Dispatch<React.SetStateAction<File | null>>
-  ) => {
-    const file = event.target.files?.[0] || null;
-    setImageState(file);
-    setFieldValue(fieldName, file);
-  };
+  function handleFileSelect(index: number, url: string | null): void {
+    updateTask(index, "zipFileUrl", url || "");
+  }
 
   if (loading) {
     return <div className="flex justify-center p-8">Loading your tasks...</div>;
   }
 
-  function setFieldValue(field: string, value: any) {
-    // Only handle "zip_file_url" for now, as that's the only usage in this component
-    if (field === "zip_file_url") {
-      // Find the currently expanded task index
-      const expandedIndex = Object.keys(expandedTasks).find(
-        (key) => expandedTasks[Number(key)]
-      );
-      if (expandedIndex !== undefined) {
-        updateTask(Number(expandedIndex), "zipFileUrl", value);
-      }
-    }
-  }
-
-  function handleFileSelect(index: number, url: string | null): void {
-    updateTask(index, "zipFileUrl", url || "");
-    // console.log('url', url)
-  }
-
   return (
-    <div className="max-w-4xl mx-auto p-4 space-y-6">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        <h1 className="text-2xl font-bold">Intern Task Tracker</h1>
+    <div className="max-w-4xl mx-auto space-y-6">
+      {showControls && (
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+          <h1 className="text-2xl font-bold">Intern Task Tracker</h1>
 
-        <div className="flex flex-wrap gap-2">
-          <div className="flex items-center bg-white rounded-md shadow px-3 py-2">
-            <Filter size={16} className="text-gray-500 mr-2" />
-            <select
-              value={filterStatus}
-              onChange={(e) => setFilterStatus(e.target.value)}
-              className="bg-transparent outline-none"
+          <div className="flex flex-wrap gap-2">
+            <div className="flex items-center bg-white rounded-md shadow px-3 py-2">
+              <Filter size={16} className="text-gray-500 mr-2" />
+              <select
+                value={filterStatus}
+                onChange={(e) => setFilterStatus(e.target.value)}
+                className="bg-transparent outline-none"
+              >
+                <option value="all">All Tasks</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+
+            <button
+              onClick={addTask}
+              className="flex items-center bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-md transition-colors"
             >
-              <option value="all">All Tasks</option>
-              <option value="pending">Pending</option>
-              <option value="in-progress">In Progress</option>
-              <option value="completed">Completed</option>
-            </select>
+              <Plus size={16} className="mr-1" />
+              <span>Add Task</span>
+            </button>
+
+            <button
+              onClick={handleSave}
+              disabled={!hasUnsavedChanges}
+              className={`flex items-center px-3 py-2 rounded-md transition-colors ${
+                hasUnsavedChanges
+                  ? "bg-green-600 hover:bg-green-700 text-white"
+                  : "bg-gray-200 text-gray-500 cursor-not-allowed"
+              }`}
+            >
+              <Save size={16} className="mr-1" />
+              <span>Save All</span>
+            </button>
           </div>
-
-          <button
-            onClick={addTask}
-            className="flex items-center bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-md transition-colors"
-          >
-            <Plus size={16} className="mr-1" />
-            <span>Add Task</span>
-          </button>
-
-          <button
-            onClick={handleSave}
-            disabled={!hasUnsavedChanges}
-            className={`flex items-center px-3 py-2 rounded-md transition-colors ${
-              hasUnsavedChanges
-                ? "bg-green-600 hover:bg-green-700 text-white"
-                : "bg-gray-200 text-gray-500 cursor-not-allowed"
-            }`}
-          >
-            <Save size={16} className="mr-1" />
-            <span>Save All</span>
-          </button>
         </div>
-      </div>
+      )}
 
       {tasks.length === 0 ? (
         <div className="bg-gray-50 border border-dashed border-gray-300 rounded-lg p-8 text-center">
           <p className="text-gray-500">
-            No tasks added yet. Click "Add Task" to create your first task.
+            No tasks added yet. {showControls && 'Click "Add Task" to create your first task.'}
           </p>
         </div>
       ) : (
@@ -290,12 +280,6 @@ const TaskList = () => {
                         <span>{task.duration}</span>
                       </div>
                     )}
-                    {task.zipFileUrl && (
-                      <div className="flex items-center">
-                        {/* <MapPin size={14} className="mr-1" /> */}
-                        {/* <span>{task.zipFileUrl}</span> */}
-                      </div>
-                    )}
                   </div>
                 </div>
 
@@ -334,6 +318,7 @@ const TaskList = () => {
                         }
                         placeholder="Enter project name"
                         className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        disabled={!showControls}
                       />
                     </div>
 
@@ -347,6 +332,7 @@ const TaskList = () => {
                           updateTask(index, "status", e.target.value)
                         }
                         className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        disabled={!showControls}
                       >
                         <option value="pending">Pending</option>
                         <option value="in-progress">In Progress</option>
@@ -365,6 +351,7 @@ const TaskList = () => {
                           updateTask(index, "startDate", e.target.value)
                         }
                         className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        disabled={!showControls}
                       />
                     </div>
 
@@ -379,6 +366,7 @@ const TaskList = () => {
                           updateTask(index, "endDate", e.target.value)
                         }
                         className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        disabled={!showControls}
                       />
                     </div>
 
@@ -392,6 +380,7 @@ const TaskList = () => {
                           updateTask(index, "duration", e.target.value)
                         }
                         className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        disabled={!showControls}
                       >
                         <option value="1 week">1 Week</option>
                         <option value="2 weeks">2 Weeks</option>
@@ -406,20 +395,17 @@ const TaskList = () => {
                       <label className="block text-sm font-medium text-gray-700 mb-1">
                         Zip File
                       </label>
-                      {/* <input
-                        type="text"
-                        value={task.zipFileUrl}
-                        onChange={(e) =>
-                          updateTask(index, "zipCode", e.target.value)
-                        }
-                        placeholder="Enter location zip code"
-                        className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      /> */}
-                      <FileUpload
-                        onFileSelect={(url) => handleFileSelect(index, url)}
-                        url={task.zipFileUrl}
-                        maxSizeMB={50}
-                      />
+                      {showControls ? (
+                        <FileUpload
+                          onFileSelect={(url) => handleFileSelect(index, url)}
+                          url={task.zipFileUrl}
+                          maxSizeMB={50}
+                        />
+                      ) : (
+                        <div className="w-full border border-gray-300 rounded-md px-3 py-2">
+                          {task.zipFileUrl ? "File uploaded" : "No file uploaded"}
+                        </div>
+                      )}
                     </div>
 
                     <div>
@@ -436,6 +422,7 @@ const TaskList = () => {
                           )
                         }
                         className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        disabled={!showControls}
                       >
                         <option value="low">Low</option>
                         <option value="medium">Medium</option>
@@ -455,6 +442,7 @@ const TaskList = () => {
                         placeholder="Enter task description"
                         rows={3}
                         className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        disabled={!showControls}
                       />
                     </div>
 
@@ -463,33 +451,46 @@ const TaskList = () => {
                         Technologies Used
                       </label>
                       <div className="flex flex-wrap gap-2 mt-2">
-                        {techOptions.map((tech) => (
-                          <button
-                            key={tech}
-                            type="button"
-                            onClick={() => toggleTechnology(index, tech)}
-                            className={`px-3 py-1 rounded-full text-sm font-medium transition-colors ${
-                              task.technologies?.includes(tech)
-                                ? "bg-blue-100 border-blue-300 text-blue-800"
-                                : "bg-gray-100 border-gray-200 text-gray-600 hover:bg-gray-200"
-                            }`}
-                          >
-                            {tech}
-                          </button>
-                        ))}
+                        {showControls ? (
+                          techOptions.map((tech) => (
+                            <button
+                              key={tech}
+                              type="button"
+                              onClick={() => toggleTechnology(index, tech)}
+                              className={`px-3 py-1 rounded-full text-sm font-medium transition-colors ${
+                                task.technologies?.includes(tech)
+                                  ? "bg-blue-100 border-blue-300 text-blue-800"
+                                  : "bg-gray-100 border-gray-200 text-gray-600 hover:bg-gray-200"
+                              }`}
+                            >
+                              {tech}
+                            </button>
+                          ))
+                        ) : (
+                          task.technologies?.map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-3 py-1 rounded-full text-sm font-medium bg-blue-100 border-blue-300 text-blue-800"
+                            >
+                              {tech}
+                            </span>
+                          ))
+                        )}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex justify-end pt-2">
-                    <button
-                      onClick={() => deleteTask(index)}
-                      className="flex items-center text-red-600 hover:text-red-800"
-                    >
-                      <Trash2 size={16} className="mr-1" />
-                      <span>Delete Task</span>
-                    </button>
-                  </div>
+                  {showControls && (
+                    <div className="flex justify-end pt-2">
+                      <button
+                        onClick={() => deleteTask(index)}
+                        className="flex items-center text-red-600 hover:text-red-800"
+                      >
+                        <Trash2 size={16} className="mr-1" />
+                        <span>Delete Task</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -497,7 +498,7 @@ const TaskList = () => {
         </div>
       )}
 
-      {hasUnsavedChanges && (
+      {showControls && hasUnsavedChanges && (
         <div className="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-yellow-50 border border-yellow-300 text-yellow-800 px-4 py-2 rounded-md shadow-lg flex items-center">
           <span>You have unsaved changes!</span>
           <button

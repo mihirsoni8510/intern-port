@@ -4,14 +4,16 @@ import { UserIcon, BriefcaseIcon, BuildingOfficeIcon, AcademicCapIcon, CalendarI
 
 interface ProfileDisplayProps {
   serverProfile: ProfileData;
-  authUser: { email: string };
-  onEdit: () => void;
+  authUser?: { email: string };
+  onEdit?: () => void;
+  showEditButton?: boolean; // New prop to control edit button visibility
 }
 
 const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
   serverProfile,
   authUser,
   onEdit,
+  showEditButton = true, // Default to showing the button unless specified otherwise
 }) => {
   const formattedStartDate = serverProfile?.start_date
     ? new Date(serverProfile.start_date).toLocaleDateString()
@@ -41,7 +43,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto  bg-gray-50 rounded-xl">
+    <div className="max-w-4xl mx-auto bg-gray-50 rounded-xl">
       <div className="bg-white shadow-lg rounded-xl overflow-hidden">
         {/* Header Banner */}
         <div className="h-32 bg-gradient-to-r from-blue-600 to-indigo-700"></div>
@@ -63,15 +65,18 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
               </h1>
               <p className="text-gray-600 mt-1">{serverProfile?.position || "Position not specified"}</p>
             </div>
-            <button
-              onClick={onEdit}
-              className="px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 shadow-md hover:shadow-lg flex items-center space-x-2 font-medium"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
-              </svg>
-              <span>Edit Profile</span>
-            </button>
+            {/* Only show the Edit button if showEditButton is true */}
+            {showEditButton && onEdit && (
+              <button
+                onClick={onEdit}
+                className="px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 shadow-md hover:shadow-lg flex items-center space-x-2 font-medium"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                </svg>
+                <span>Edit Profile</span>
+              </button>
+            )}
           </div>
           
           {/* Main Content */}
@@ -92,7 +97,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
                     <ProfileField 
                       icon={<EnvelopeIcon className="h-5 w-5 text-blue-500" />}
                       title="Email" 
-                      value={serverProfile?.email || authUser.email} 
+                      value={serverProfile?.email || (authUser?.email || "")} 
                     />
                     <ProfileField 
                       icon={<BriefcaseIcon className="h-5 w-5 text-blue-500" />}

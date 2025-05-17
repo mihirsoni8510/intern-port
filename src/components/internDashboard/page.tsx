@@ -64,11 +64,13 @@ export default function InternDashboard({ profile }: InternDashboardProps) {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
                 <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
                   <h2 className="text-lg font-semibold mb-4">Recent Tasks</h2>
-                  <TaskList />
+                  {/* Show task list without controls on dashboard and limit to 3 tasks */}
+                  <TaskList showControls={false} limit={3} />
                 </div>
 
                 <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
-                  <ProfileCard serverProfile={profile} />
+                  {/* Use ProfileCard with showEditButton set to false for homepage */}
+                  <ProfileCard serverProfile={profile} showEditButton={false} />
                 </div>
               </div>
             </>
@@ -83,16 +85,9 @@ export default function InternDashboard({ profile }: InternDashboardProps) {
                 </p>
               </div>
               <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-                <ProfileCard serverProfile={profile} />
+                {/* On the profile page, we DO want to show the edit button */}
+                <ProfileCard serverProfile={profile} showEditButton={true} />
               </div>
-
-
-              {/* <div className="mb-4"> */}              
-              {/* <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-                  <h1 className="text-3xl font-bold text-gray-800">My Profile</h1>
-                <ProfileCard serverProfile={profile} />
-              </div> */}
-              {/* </div> */}
             </>
           )}
 
@@ -105,7 +100,8 @@ export default function InternDashboard({ profile }: InternDashboardProps) {
                 </p>
               </div>
               <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-                <TaskList />
+                {/* Show full task list with controls on tasks page */}
+                <TaskList showControls={true} />
               </div>
             </>
           )}
