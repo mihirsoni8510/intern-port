@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import InternDashboard from "@/components/intern/internDashboard/page";
+import InternDashboard from "@/components/intern/page";
 import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
 import { cookies } from "next/headers";
 

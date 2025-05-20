@@ -1,12 +1,12 @@
 import { Intern } from "@/utils/type";
 import Link from "next/link";
 
-
 interface InternsListProps {
   interns: Intern[];
 }
 
 export default function InternsList({ interns }: InternsListProps) {
+  console.log("Interns",interns);
   return (
     <div>
       <div className="overflow-x-auto">
@@ -38,8 +38,8 @@ export default function InternsList({ interns }: InternsListProps) {
                 </td>
               </tr>
             ) : (
-              interns.map((intern) => (
-                <tr key={intern.id} className="hover:bg-gray-50">
+              interns.map((intern, index) => (
+                <tr key={intern.id || `intern-${index}`} className="hover:bg-gray-50">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
                       <div className="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-600">

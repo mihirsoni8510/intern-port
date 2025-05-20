@@ -2,8 +2,8 @@ import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import InternDetails from "@/components/admin/internDetails/page";
-import InternProjects from "@/components/admin/InternProjects/page";
+import InternDetails from "@/components/admin/internDetail/page";
+import InternProjects from "@/components/admin/internProject/page";
 
 interface InternDetailPageProps {
   params: { id: string };
@@ -21,7 +21,7 @@ export default async function InternDetailPage({ params }: InternDetailPageProps
     .select("*")
     .eq("id", id)
     .single();
-  
+
   if (internError) {
     console.error("Error fetching intern details:", internError);
   }
@@ -31,7 +31,7 @@ export default async function InternDetailPage({ params }: InternDetailPageProps
     .from("tasks")
     .select("*")
     .eq("id", id);
-  console.log(projects,'project') 
+
   if (projectsError) {
     console.error("Error fetching intern projects:", projectsError);
   }
@@ -54,7 +54,7 @@ export default async function InternDetailPage({ params }: InternDetailPageProps
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
           Error loading intern: {internError.message}
         </div>
-      ) : intern ? (
+      ) : intern ? ( 
         <div className="space-y-8">
           <InternDetails intern={intern} />
           <InternProjects projects={projects || []} />

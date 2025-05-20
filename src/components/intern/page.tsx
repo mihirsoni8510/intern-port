@@ -2,7 +2,7 @@
 
 import ProfileCard from "@/components/intern/profileCard/ProfileCard";
 import TaskList from "@/components/intern/taskList/taskList";
-import Sidebar from "@/components/intern/internDashboard/sideBar";
+import Sidebar from "@/components/intern/internSideBar/sideBar";
 import { useState } from "react";
 import { ProfileData } from "@/utils/type";
 
