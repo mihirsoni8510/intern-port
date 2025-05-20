@@ -1,12 +1,6 @@
+import { Intern } from "@/utils/type";
 import Link from "next/link";
 
-type Intern = {
-  id: string | number;
-  full_name?: string;
-  email?: string;
-  department?: string;
-  projects_count?: number;
-};
 
 interface InternsListProps {
   interns: Intern[];

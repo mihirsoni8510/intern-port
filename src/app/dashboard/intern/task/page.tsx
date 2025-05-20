@@ -1,4 +1,4 @@
-import TaskList from "../../../../components/taskList/taskList";
+import TaskList from "../../../../components/intern/taskList/taskList";
 
 export default function taskPage() {
     return(

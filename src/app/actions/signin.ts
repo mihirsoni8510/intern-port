@@ -11,10 +11,9 @@ export async function signin(prevState: any, formData: FormData) {
   if (!email || !password) {
     return { message: "All fields are required." };
   }
-
   
-  // const cookieStore =(await cookies()).toString();
-  const supabase = await createServerActionClient({ cookies });
+  // Create the Supabase client using cookies directly
+  const supabase = createServerActionClient({ cookies });
 
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
@@ -26,7 +25,7 @@ export async function signin(prevState: any, formData: FormData) {
     return { message: error.message };
   }
 
-  const userRole = data?.user?.role;
+  const userRole = data?.user?.app_metadata?.role;
 
   if (!userRole) {
     redirect("/dashboard");

@@ -1,4 +1,4 @@
-import InternDashboard from "@/components/internDashboard/page";
+import InternDashboard from "@/components/intern/internDashboard/page";
 // import Sidebar from "@/components/internDashboard/sideBar";
 import Navbar from "@/components/navBar/page";
 import React, { ReactNode } from "react";
