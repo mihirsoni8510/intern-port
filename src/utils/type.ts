@@ -39,3 +39,5 @@ export interface InternDeatils {
   mentor?: string;
   start_date?: string;
 }
+
+

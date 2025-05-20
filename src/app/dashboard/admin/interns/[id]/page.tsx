@@ -21,7 +21,7 @@ export default async function InternDetailPage({ params }: InternDetailPageProps
     .select("*")
     .eq("id", id)
     .single();
-
+    console.log(intern)
   if (internError) {
     console.error("Error fetching intern details:", internError);
   }

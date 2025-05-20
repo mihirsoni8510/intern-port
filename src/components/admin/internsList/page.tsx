@@ -6,7 +6,7 @@ interface InternsListProps {
 }
 
 export default function InternsList({ interns }: InternsListProps) {
-  console.log("Interns",interns);
+
   return (
     <div>
       <div className="overflow-x-auto">
