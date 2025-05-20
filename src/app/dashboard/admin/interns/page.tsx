@@ -5,8 +5,7 @@ import Link from "next/link";
 import InternsList from "@/components/admin/internsList/page";
 
 interface InternDetailPageProps {
-  params: { id: string };
-}
+  params: Promise<{ id: string }>;}
 
 export default async function DashboardIntern({
   params,

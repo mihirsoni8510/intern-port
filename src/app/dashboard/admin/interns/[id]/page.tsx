@@ -6,11 +6,11 @@ import InternDetails from "@/components/admin/internDetail/page";
 import InternProjects from "@/components/admin/internProject/page";
 
 interface InternDetailPageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export default async function InternDetailPage({ params }: InternDetailPageProps) {
-  const { id } = params;
+  const { id } = await params;
   
   const supabase = createServerComponentClient({ cookies: () => cookies() });
 
@@ -21,7 +21,7 @@ export default async function InternDetailPage({ params }: InternDetailPageProps
     .select("*")
     .eq("id", id)
     .single();
-    console.log(intern)
+   
   if (internError) {
     console.error("Error fetching intern details:", internError);
   }
