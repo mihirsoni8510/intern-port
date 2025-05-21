@@ -5,7 +5,7 @@ import Link from "next/link";
 import InternsList from "@/components/admin/internsList/page";
 
 interface InternDetailPageProps {
-  params: { id: string };
+   params: Promise<{ id: string }>;
 }
 
 export default async function DashboardIntern({
@@ -14,11 +14,14 @@ export default async function DashboardIntern({
   
   const supabase = createServerComponentClient({ cookies: () => cookies() });
 
+  // Await the params Promise to get the id
+  const resolvedParams = await params;
+
   // Fetch intern details
   const { data: intern, error: internError } = await supabase
     .from("profiles")
     .select("*")
-    .eq("id", params.id)
+    .eq("id", resolvedParams.id)
     .single();
  
   if (internError) {
