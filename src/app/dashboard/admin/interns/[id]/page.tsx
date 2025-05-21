@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import InternDetails from "@/components/admin/internDetail/page";
 import InternProjects from "@/components/admin/internProject/page";
+import InternsList from "@/components/admin/internsList/page";
 
 interface InternDetailPageProps {
   params: Promise<{ id: string }>;

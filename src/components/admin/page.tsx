@@ -1,35 +1,40 @@
 "use client";
 
-import { useEffect } from "react";
-import { usePathname } from "next/navigation";
-import { ProfileData } from "@/utils/type";
+import { useEffect, useState } from "react";
+import { Intern, ProfileData } from "@/utils/type";
 import AdminSidebar from "./adminSidebar/page";
-
 import InternProjects from "./internProject/page";
 import InternsList from "./internsList/page";
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
 
 interface AdminDashboardProps {
   profile: ProfileData;
 }
 
 export default function AdminDashboard({ profile }: AdminDashboardProps) {
-  // Get the current pathname to determine which content to show
-  const pathname = usePathname();
+  const [selectedPage, setSelectedPage] = useState("dashboard");
+  const [interns, setInterns] = useState<Intern[]>([]);
+  const supabase = createClientComponentClient();
 
-  // Determine which page to show based on URL pathname
-  const getSelectedPage = () => {
-    if (pathname === "/dashboard/admin") return "dashboard";
-    if (pathname === "/dashboard/admin/interns") return "interns";
-    if (pathname === "/dashboard/admin/projects") return "projects";
-    if (pathname === "/dashboard/admin/settings") return "settings";
-    return "dashboard"; // Default fallback
-  };
+  useEffect(() => {
+    if (selectedPage === "interns") {
+      const fetchInterns = async () => {
+        const { data, error } = await supabase.from("profiles").select("*");
 
-  const selectedPage = getSelectedPage();
+        if (error) {
+          console.error("Failed to fetch interns", error);
+        } else {
+          setInterns(data);
+        }
+      };
+
+      fetchInterns();
+    }
+  }, [selectedPage, supabase]);
 
   return (
     <div className="flex h-screen bg-gray-50">
-      <AdminSidebar onSelect={() => {}} serverProfile={profile} />
+      <AdminSidebar onSelect={setSelectedPage} serverProfile={profile} />
 
       <main className="flex-grow p-8">
         <div className="max-w-7xl mx-auto">
@@ -45,7 +50,6 @@ export default function AdminDashboard({ profile }: AdminDashboardProps) {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {/* Dashboard Cards */}
                 <div className="bg-white rounded-xl shadow-md p-6 border border-gray-100">
                   <h2 className="text-lg font-semibold text-gray-800 mb-2">
                     Active Interns
@@ -70,10 +74,6 @@ export default function AdminDashboard({ profile }: AdminDashboardProps) {
                   <p className="text-gray-500 mt-1">3 high priority</p>
                 </div>
               </div>
-
-              <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Recent Activities section was commented out in the original */}
-              </div>
             </>
           )}
 
@@ -88,8 +88,8 @@ export default function AdminDashboard({ profile }: AdminDashboardProps) {
                 </p>
               </div>
               <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-                {/* TODO: Replace the empty array with actual interns data when available */}
-                <InternsList interns={[]} />
+                {/* <InternsList interns={[]} /> */}
+                <InternsList interns={interns} />
               </div>
             </>
           )}
@@ -103,7 +103,6 @@ export default function AdminDashboard({ profile }: AdminDashboardProps) {
                 </p>
               </div>
               <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-                {/* TODO: Replace the empty array with actual projects data when available */}
                 <InternProjects projects={[]} />
               </div>
             </>
@@ -120,7 +119,7 @@ export default function AdminDashboard({ profile }: AdminDashboardProps) {
                 </p>
               </div>
               <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-                {/* <SettingsPanel /> */}
+                {/* SettingsPanel component or form can go here */}
               </div>
             </>
           )}

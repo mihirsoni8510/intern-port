@@ -5,7 +5,7 @@ import Link from "next/link";
 import InternsList from "@/components/admin/internsList/page";
 
 interface InternDetailPageProps {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 }
 
 export default async function DashboardIntern({
@@ -17,7 +17,10 @@ export default async function DashboardIntern({
   // Fetch intern details
   const { data: intern, error: internError } = await supabase
     .from("profiles")
-    .select("*");
+    .select("*")
+    .eq("id", params.id)
+    .single();
+ 
   if (internError) {
     console.error("Error fetching intern details:", internError);
   }
@@ -58,7 +61,7 @@ export default async function DashboardIntern({
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
           Error loading intern: {internError.message}
         </div>
-      ) : intern && intern.length > 0 ? (
+      ) : intern ? (
         <div className="space-y-8">
           <InternsList interns={intern} />
         </div>

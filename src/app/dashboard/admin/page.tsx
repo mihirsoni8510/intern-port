@@ -27,6 +27,7 @@ export default async function AdminDashboardPage() {
     .from("profiles")
     .select("*");
 
+
   if (internsError) {
     console.error("Error fetching interns:", internsError);
   }
