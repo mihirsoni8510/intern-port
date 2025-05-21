@@ -88,7 +88,6 @@ export default function AdminDashboard({ profile }: AdminDashboardProps) {
                 </p>
               </div>
               <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-                {/* <InternsList interns={[]} /> */}
                 <InternsList interns={interns} />
               </div>
             </>
