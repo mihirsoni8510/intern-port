@@ -31,7 +31,7 @@ export default async function InternDetailPage({ params }: InternDetailPageProps
     .from("tasks")
     .select("*")
     .eq("id", id);
-
+    
   if (projectsError) {
     console.error("Error fetching intern projects:", projectsError);
   }
@@ -57,7 +57,7 @@ export default async function InternDetailPage({ params }: InternDetailPageProps
       ) : intern ? ( 
         <div className="space-y-8">
           <InternDetails intern={intern} />
-          <InternProjects projects={projects || []} />
+          <InternProjects projects={projects ?? []} />
         </div>
       ) : (
         <div className="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded">

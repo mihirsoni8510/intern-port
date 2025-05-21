@@ -9,17 +9,23 @@ export interface ProfileData {
   biography?: string;
 }
 
-export interface Project {
+export type Task = {
   projectName: string;
-  description: string;
-  technologies: string[];
-  startDate: string;
-  endDate: string;
+  description?: string;
   duration: string;
-  zipFileUrl: string;
-  status: "completed" | "in-progress" | "pending";
-  priority: "high" | "medium" | "low";
-}
+  status: string;
+  priority: string;
+  startDate: string;
+  endDate?: string;
+  technologies?: string[];
+  zipFileUrl?: string;
+};
+
+export type ProjectDeatils = {
+  id: string;
+
+  task: Task[];
+};
 
 export interface Intern {
   id: string | number;
@@ -39,5 +45,3 @@ export interface InternDeatils {
   mentor?: string;
   start_date?: string;
 }
-
-

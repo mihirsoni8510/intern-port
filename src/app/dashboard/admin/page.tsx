@@ -1,9 +1,7 @@
 import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import AdminDashboard from "@/components/admin/page";
-
 
 export default async function AdminDashboardPage() {
   const cookieStore = cookies();
@@ -33,9 +31,5 @@ export default async function AdminDashboardPage() {
     console.error("Error fetching interns:", internsError);
   }
 
-  return (
-
-
-    <AdminDashboard profile={data.user} />
-  );
+  return <AdminDashboard profile={data.user} />;
 }

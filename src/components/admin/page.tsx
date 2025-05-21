@@ -8,10 +8,6 @@ import AdminSidebar from "./adminSidebar/page";
 import InternProjects from "./internProject/page";
 import InternsList from "./internsList/page";
 
-
-
-
-
 interface AdminDashboardProps {
   profile: ProfileData;
 }
@@ -19,7 +15,7 @@ interface AdminDashboardProps {
 export default function AdminDashboard({ profile }: AdminDashboardProps) {
   // Get the current pathname to determine which content to show
   const pathname = usePathname();
-  
+
   // Determine which page to show based on URL pathname
   const getSelectedPage = () => {
     if (pathname === "/dashboard/admin") return "dashboard";
@@ -28,7 +24,7 @@ export default function AdminDashboard({ profile }: AdminDashboardProps) {
     if (pathname === "/dashboard/admin/settings") return "settings";
     return "dashboard"; // Default fallback
   };
-  
+
   const selectedPage = getSelectedPage();
 
   return (
@@ -81,7 +77,6 @@ export default function AdminDashboard({ profile }: AdminDashboardProps) {
             </>
           )}
 
-          
           {selectedPage === "interns" && (
             <>
               <div className="mb-8">

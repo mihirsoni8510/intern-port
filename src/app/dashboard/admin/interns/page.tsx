@@ -5,13 +5,13 @@ import Link from "next/link";
 import InternsList from "@/components/admin/internsList/page";
 
 interface InternDetailPageProps {
-  params: Promise<{ id: string }>;}
+  params: Promise<{ id: string }>;
+}
 
 export default async function DashboardIntern({
   params,
 }: InternDetailPageProps) {
-  //   const { id } = params;
-
+  
   const supabase = createServerComponentClient({ cookies: () => cookies() });
 
   // Fetch intern details
@@ -21,7 +21,7 @@ export default async function DashboardIntern({
   if (internError) {
     console.error("Error fetching intern details:", internError);
   }
-  console.log(intern);
+ 
   // Fetch intern's projects
   const { data: projects, error: projectsError } = await supabase
     .from("tasks")
