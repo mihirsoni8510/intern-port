@@ -23,7 +23,6 @@ export type Task = {
 
 export type ProjectDeatils = {
   id: string;
-
   task: Task[];
 };
 

@@ -6,7 +6,6 @@ import Sidebar from "@/components/intern/internSideBar/sideBar";
 import { useState } from "react";
 import { ProfileData } from "@/utils/type";
 
-
 interface InternDashboardProps {
   profile: ProfileData;
 }
@@ -79,7 +78,7 @@ export default function InternDashboard({ profile }: InternDashboardProps) {
 
           {selectedPage === "profile" && (
             <>
-             <div className="mb-8">
+              <div className="mb-8">
                 <h1 className="text-3xl font-bold text-gray-800">My Profile</h1>
                 <p className="text-gray-500 mt-1">
                   Show and Edit your profile details

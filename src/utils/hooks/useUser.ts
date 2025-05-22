@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 type SessionUser = {
   id: string;
@@ -16,18 +15,17 @@ export default function useUser() {
     const fetchUserFromSession = async () => {
       try {
         setLoading(true);
-        const res = await fetch('/api/auth/session');
+        const res = await fetch("/api/auth/session");
         const data = await res.json();
 
         if (!res.ok) {
-          throw new Error(data.error || 'Failed to fetch session user');
+          throw new Error(data.error || "Failed to fetch session user");
         }
 
         setUser(data.user);
-       
       } catch (err) {
-        console.error('Error fetching session user:', err);
-        setError(err instanceof Error ? err.message : 'Unknown error');
+        console.error("Error fetching session user:", err);
+        setError(err instanceof Error ? err.message : "Unknown error");
         setUser(null);
       } finally {
         setLoading(false);
