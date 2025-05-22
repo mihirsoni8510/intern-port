@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { Intern, ProfileData } from "@/utils/type";
 import AdminSidebar from "./adminSidebar/page";
-import InternProjects from "./internProject/page";
+import InternProjects from "./internProjectDetails/page";
 import InternsList from "./internsList/page";
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import Projects from "./projects/page";
 
 interface AdminDashboardProps {
   profile: ProfileData;
@@ -20,7 +21,7 @@ export default function AdminDashboard({ profile }: AdminDashboardProps) {
     currentProjects: 12,
     pendingProjects: 2,
     tasksDueToday: 8,
-    highPriorityTasks: 3
+    highPriorityTasks: 3,
   });
   const [loading, setLoading] = useState(false);
   const supabase = createClientComponentClient();
@@ -34,35 +35,36 @@ export default function AdminDashboard({ profile }: AdminDashboardProps) {
           .from("profiles")
           .select("*");
 
+        setInterns(internsData || []);
         if (error) {
           console.error("Failed to fetch interns", error);
         } else {
           // Calculate active interns
           const activeInternsCount = internsData?.length || 0;
-          
+
           // Calculate new interns this month (you can modify this logic based on your date field)
           const currentDate = new Date();
-          const firstDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
-          
-          const newThisMonth = internsData?.filter(intern => {
-            // Assuming you have a 'created_at' field in your profiles table
-            if (intern.created_at) {
-              const createdDate = new Date(intern.created_at);
-              return createdDate >= firstDayOfMonth;
-            }
-            return false;
-          }).length || 0;
+          const firstDayOfMonth = new Date(
+            currentDate.getFullYear(),
+            currentDate.getMonth(),
+            1
+          );
 
-          setDashboardStats(prev => ({
+          const newThisMonth =
+            internsData?.filter((intern) => {
+              // Assuming you have a 'created_at' field in your profiles table
+              if (intern.created_at) {
+                const createdDate = new Date(intern.created_at);
+                return createdDate >= firstDayOfMonth;
+              }
+              return false;
+            }).length || 0;
+
+          setDashboardStats((prev) => ({
             ...prev,
             activeInterns: activeInternsCount,
-            newThisMonth: newThisMonth
+            newThisMonth: newThisMonth,
           }));
-
-          // Set interns data for the interns page
-          if (selectedPage === "interns") {
-            setInterns(internsData || []);
-          }
         }
       } catch (error) {
         console.error("Error fetching dashboard data:", error);
@@ -76,7 +78,7 @@ export default function AdminDashboard({ profile }: AdminDashboardProps) {
 
   // Additional effect for fetching interns when switching to interns page
   useEffect(() => {
-    if (selectedPage === "interns" && interns.length === 0) {
+    if (selectedPage === "interns") {
       const fetchInterns = async () => {
         const { data, error } = await supabase.from("profiles").select("*");
 
@@ -173,7 +175,7 @@ export default function AdminDashboard({ profile }: AdminDashboardProps) {
                 </p>
               </div>
               <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-                <InternProjects projects={[]} />
+                <Projects interns={interns} />
               </div>
             </>
           )}

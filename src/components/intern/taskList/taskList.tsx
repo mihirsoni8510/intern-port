@@ -87,7 +87,7 @@ const TaskList = ({ showControls = true, limit }: TaskListProps) => {
         setTasks(data?.task || []);
       } catch (error) {
         toast.error("Error fetching tasks");
-        console.error(error);
+       
       } finally {
         setLoading(false);
       }

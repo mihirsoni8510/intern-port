@@ -44,3 +44,13 @@ export interface InternDeatils {
   mentor?: string;
   start_date?: string;
 }
+
+export interface Project {
+  id: string;
+  project_name: string;
+  description: string;
+  start_date: string;
+  duration: number;
+  priority: string;
+  assignee: string[];
+}
