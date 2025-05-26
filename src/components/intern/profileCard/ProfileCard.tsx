@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import supabase from "@/lib/supabaseClient";
 import useUser from "@/utils/hooks/useUser";
 import ProfileDisplay from "./profileDisplay";
-import EditProfileForm from "./editProfileData";
+import EditProfileForm from "./editProfile";
 import { ProfileData } from "@/utils/type";
 
 
