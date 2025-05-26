@@ -10,6 +10,7 @@ export interface ProfileData {
 }
 
 export type Task = {
+  id: string;
   projectName: string;
   description?: string;
   duration: string;
