@@ -51,7 +51,9 @@ export default function InternDetails({ intern }: { intern: InternDeatils }) {
             <div>
               <h3 className="text-sm font-medium text-gray-500">Start Date:</h3>
               <p className="mt-1 text-lg font-medium text-gray-900">
-                {intern.start_date || "Not set"}
+                {intern.start_date
+                  ? new Date(intern.start_date).toLocaleDateString()
+                  : "Not set"}
               </p>
             </div>
           </div>
