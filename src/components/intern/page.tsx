@@ -5,7 +5,7 @@ import TaskList from "@/components/intern/taskList/taskList";
 import Sidebar from "@/components/intern/internSideBar/sideBar";
 import { useState } from "react";
 import { ProfileData } from "@/utils/type";
-import ProfileCard from "./profileCard/page";
+import ProfileCard from "./profileCard/profileCard";
 
 
 interface InternDashboardProps {
