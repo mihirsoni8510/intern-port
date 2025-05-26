@@ -1,4 +1,4 @@
-import ProfileCard from "../../../../components/intern/profileCard/profileCard";
+import ProfileCard from "../../../../components/intern/profileCard/profileCardPage";
 
 export default function profilePage() {
   return (

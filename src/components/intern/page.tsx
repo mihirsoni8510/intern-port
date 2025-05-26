@@ -1,12 +1,10 @@
 "use client";
 
-
 import TaskList from "@/components/intern/taskList/taskList";
 import Sidebar from "@/components/intern/internSideBar/sideBar";
 import { useState } from "react";
 import { ProfileData } from "@/utils/type";
-import ProfileCard from "./profileCard/profileCard";
-
+import ProfileCard from "./profileCard/profileCardPage";
 
 interface InternDashboardProps {
   profile: ProfileData;
