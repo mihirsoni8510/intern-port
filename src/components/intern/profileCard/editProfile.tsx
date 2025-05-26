@@ -2,12 +2,16 @@
 
 import { Formik, Form, Field, ErrorMessage } from "formik";
 
-
 import React, { useState } from "react";
-import { 
-  UserIcon, BriefcaseIcon, BuildingOfficeIcon, 
-  AcademicCapIcon, CalendarIcon, EnvelopeIcon,
-  TagIcon, DocumentTextIcon
+import {
+  UserIcon,
+  BriefcaseIcon,
+  BuildingOfficeIcon,
+  AcademicCapIcon,
+  CalendarIcon,
+  EnvelopeIcon,
+  TagIcon,
+  DocumentTextIcon,
 } from "@heroicons/react/24/outline";
 import { ProfileData } from "@/utils/type";
 import { ProfileSchema } from "@/utils/schema";
@@ -44,7 +48,7 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
     if (!initialValues.full_name) return "?";
     return initialValues.full_name
       .split(" ")
-      .map(name => name[0])
+      .map((name) => name[0])
       .join("")
       .toUpperCase()
       .substring(0, 2);
@@ -53,12 +57,18 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
   // Generate random background color based on name
   const getAvatarBg = () => {
     const colors = [
-      "bg-blue-500", "bg-emerald-500", "bg-purple-500", 
-      "bg-pink-500", "bg-amber-500", "bg-indigo-500"
+      "bg-blue-500",
+      "bg-emerald-500",
+      "bg-purple-500",
+      "bg-pink-500",
+      "bg-amber-500",
+      "bg-indigo-500",
     ];
-    
+
     if (!initialValues.full_name) return colors[0];
-    const nameSum = initialValues.full_name.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    const nameSum = initialValues.full_name
+      .split("")
+      .reduce((acc, char) => acc + char.charCodeAt(0), 0);
     return colors[nameSum % colors.length];
   };
 
@@ -69,16 +79,18 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
         <div className="h-32 bg-gradient-to-r from-blue-600 to-indigo-700 relative">
           <div className="absolute inset-0 bg-black/10"></div>
         </div>
-        
+
         {/* Form Content */}
         <div className="relative px-6 pt-16 pb-8">
           {/* Avatar */}
           <div className="absolute -top-16 left-6 flex justify-center">
-            <div className={`h-32 w-32 rounded-full flex items-center justify-center text-3xl font-bold text-white ${getAvatarBg()} border-4 border-white shadow-lg`}>
+            <div
+              className={`h-32 w-32 rounded-full flex items-center justify-center text-3xl font-bold text-white ${getAvatarBg()} border-4 border-white shadow-lg`}
+            >
               {getInitials()}
             </div>
           </div>
-          
+
           <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-6 pb-3 border-b border-gray-200">
             Edit Your Profile
           </h1>
@@ -117,8 +129,17 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
               <Form className="space-y-8">
                 {status && (
                   <div className="mb-4 p-4 bg-red-50 text-red-800 rounded-lg border border-red-200 flex items-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-red-600" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-5 w-5 mr-2 text-red-600"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                        clipRule="evenodd"
+                      />
                     </svg>
                     {status}
                   </div>
@@ -126,9 +147,11 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
 
                 <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
                   <div className="px-6 py-4 bg-gray-50 border-b border-gray-100">
-                    <h2 className="text-lg font-semibold text-gray-800">Personal Information</h2>
+                    <h2 className="text-lg font-semibold text-gray-800">
+                      Personal Information
+                    </h2>
                   </div>
-                  
+
                   <div className="p-6">
                     {/* Grid layout for desktop view */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -146,7 +169,9 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
                       <FormField
                         label="Position"
                         name="position"
-                        icon={<BriefcaseIcon className="h-5 w-5 text-gray-500" />}
+                        icon={
+                          <BriefcaseIcon className="h-5 w-5 text-gray-500" />
+                        }
                         touched={touched.position}
                         error={errors.position}
                         placeholder="Enter your job position"
@@ -157,7 +182,9 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
                         label="Email (Default)"
                         name="email"
                         type="email"
-                        icon={<EnvelopeIcon className="h-5 w-5 text-gray-500" />}
+                        icon={
+                          <EnvelopeIcon className="h-5 w-5 text-gray-500" />
+                        }
                         touched={touched.email}
                         error={errors.email}
                         placeholder="Your email address"
@@ -169,7 +196,9 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
                       <FormField
                         label="Department"
                         name="department"
-                        icon={<BuildingOfficeIcon className="h-5 w-5 text-gray-500" />}
+                        icon={
+                          <BuildingOfficeIcon className="h-5 w-5 text-gray-500" />
+                        }
                         touched={touched.department}
                         error={errors.department}
                         placeholder="Enter your department"
@@ -179,7 +208,9 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
                       <FormField
                         label="Mentor"
                         name="mentor"
-                        icon={<AcademicCapIcon className="h-5 w-5 text-gray-500" />}
+                        icon={
+                          <AcademicCapIcon className="h-5 w-5 text-gray-500" />
+                        }
                         touched={touched.mentor}
                         error={errors.mentor}
                         placeholder="Enter your mentor's name"
@@ -190,7 +221,9 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
                         label="Start Date"
                         name="start_date"
                         type="date"
-                        icon={<CalendarIcon className="h-5 w-5 text-gray-500" />}
+                        icon={
+                          <CalendarIcon className="h-5 w-5 text-gray-500" />
+                        }
                         touched={touched.start_date}
                         error={errors.start_date}
                       />
@@ -201,13 +234,18 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
                 {/* Skills */}
                 <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
                   <div className="px-6 py-4 bg-gray-50 border-b border-gray-100">
-                    <h2 className="text-lg font-semibold text-gray-800">Skills & Expertise</h2>
+                    <h2 className="text-lg font-semibold text-gray-800">
+                      Skills & Expertise
+                    </h2>
                   </div>
-                  
+
                   <div className="p-6">
                     <div className="mb-1 flex items-center">
                       <TagIcon className="h-5 w-5 text-gray-500 mr-2" />
-                      <label htmlFor="skills" className="block font-medium text-gray-700">
+                      <label
+                        htmlFor="skills"
+                        className="block font-medium text-gray-700"
+                      >
                         Skills
                       </label>
                     </div>
@@ -236,13 +274,18 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
                 {/* Biography */}
                 <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
                   <div className="px-6 py-4 bg-gray-50 border-b border-gray-100">
-                    <h2 className="text-lg font-semibold text-gray-800">Biography</h2>
+                    <h2 className="text-lg font-semibold text-gray-800">
+                      Biography
+                    </h2>
                   </div>
-                  
+
                   <div className="p-6">
                     <div className="mb-1 flex items-center">
                       <DocumentTextIcon className="h-5 w-5 text-gray-500 mr-2" />
-                      <label htmlFor="biography" className="block font-medium text-gray-700">
+                      <label
+                        htmlFor="biography"
+                        className="block font-medium text-gray-700"
+                      >
                         Biography
                       </label>
                     </div>
@@ -306,8 +349,17 @@ const EditProfileForm: React.FC<EditProfileFormProps> = ({
                       </>
                     ) : (
                       <>
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-5 w-5"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clipRule="evenodd"
+                          />
                         </svg>
                         <span>Save Profile</span>
                       </>
@@ -335,16 +387,16 @@ interface FormFieldProps {
   helpText?: string;
 }
 
-const FormField: React.FC<FormFieldProps> = ({ 
-  label, 
-  name, 
-  type = "text", 
+const FormField: React.FC<FormFieldProps> = ({
+  label,
+  name,
+  type = "text",
   icon,
-  touched, 
+  touched,
   error,
   placeholder,
   readonly = false,
-  helpText
+  helpText,
 }) => (
   <div>
     <div className="mb-1 flex items-center">
@@ -361,9 +413,9 @@ const FormField: React.FC<FormFieldProps> = ({
       className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition-all ${
         touched && error
           ? "border-red-500 bg-red-50"
-          : readonly 
-            ? "border-gray-200 bg-gray-50 text-gray-500"
-            : "border-gray-300"
+          : readonly
+          ? "border-gray-200 bg-gray-50 text-gray-500"
+          : "border-gray-300"
       }`}
       placeholder={placeholder}
     />
@@ -372,9 +424,7 @@ const FormField: React.FC<FormFieldProps> = ({
       component="div"
       className="text-red-500 text-sm mt-1"
     />
-    {helpText && (
-      <p className="text-sm text-gray-500 mt-1">{helpText}</p>
-    )}
+    {helpText && <p className="text-sm text-gray-500 mt-1">{helpText}</p>}
   </div>
 );
 

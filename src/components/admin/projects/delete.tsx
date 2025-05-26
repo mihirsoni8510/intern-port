@@ -8,11 +8,11 @@ interface DeleteModalProps {
   submitting: boolean;
 }
 
-const DeleteModal = ({ 
-  project, 
-  onConfirm, 
-  onCancel, 
-  submitting 
+const DeleteModal = ({
+  project,
+  onConfirm,
+  onCancel,
+  submitting,
 }: DeleteModalProps) => {
   if (!project) return null;
 
@@ -23,8 +23,8 @@ const DeleteModal = ({
           Delete Project
         </h3>
         <p className="text-gray-600 mb-6">
-          Are you sure you want to delete "{project.project_name}"? 
-          This action cannot be undone.
+          Are you sure you want to delete "{project.project_name}"? This action
+          cannot be undone.
         </p>
         <div className="flex gap-3 justify-end">
           <button

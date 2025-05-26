@@ -9,12 +9,12 @@ interface ProjectFormProps {
   submitting: boolean;
 }
 
-const ProjectForm = ({ 
-  interns, 
-  editingProject, 
-  onSubmit, 
-  onCancel, 
-  submitting 
+const ProjectForm = ({
+  interns,
+  editingProject,
+  onSubmit,
+  onCancel,
+  submitting,
 }: ProjectFormProps) => {
   const [selectedInterns, setSelectedInterns] = useState<string[]>([]);
   const [formData, setFormData] = useState({
@@ -264,10 +264,13 @@ const ProjectForm = ({
             disabled={submitting}
             className="bg-green-600 hover:bg-green-700 disabled:bg-green-400 text-white px-6 py-2 rounded-md font-medium transition duration-200"
           >
-            {submitting 
-              ? (editingProject ? "Updating..." : "Creating...") 
-              : (editingProject ? "Update Project" : "Create Project")
-            }
+            {submitting
+              ? editingProject
+                ? "Updating..."
+                : "Creating..."
+              : editingProject
+              ? "Update Project"
+              : "Create Project"}
           </button>
           <button
             type="button"

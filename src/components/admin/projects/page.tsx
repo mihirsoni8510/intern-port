@@ -7,7 +7,6 @@ import ProjectForm from "./projectForm";
 import DeleteModal from "./delete";
 import ProjectDisplay from "./projectDisplay";
 
-
 interface ProjectsProps {
   interns: Intern[];
 }

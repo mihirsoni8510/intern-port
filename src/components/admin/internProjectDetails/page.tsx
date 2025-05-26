@@ -6,7 +6,7 @@ export default function InternProjects({
   projects: ProjectDeatils[];
 }) {
   const formatDate = (dateString: string) => {
-    try { 
+    try {
       const date = new Date(dateString);
       return date.toLocaleDateString("en-US", {
         year: "numeric",

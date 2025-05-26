@@ -8,17 +8,16 @@ interface ProjectDisplayProps {
   onDelete: (project: Project) => void;
 }
 
-const ProjectDisplay = ({ 
-  projects, 
-  interns, 
-  onEdit, 
-  onDelete 
+const ProjectDisplay = ({
+  projects,
+  interns,
+  onEdit,
+  onDelete,
 }: ProjectDisplayProps) => {
-  
   // Get intern names by IDs
   const getInternNames = (internIds: string[]) => {
     if (!internIds || internIds.length === 0) return "No interns assigned";
-    
+
     const assignedInterns = interns.filter((intern) =>
       internIds.includes(String(intern.id))
     );
@@ -68,8 +67,8 @@ const ProjectDisplay = ({
             </div>
 
             <div>
-              <span className="font-medium">Duration:</span>{" "}
-              {project.duration} days
+              <span className="font-medium">Duration:</span> {project.duration}{" "}
+              days
             </div>
 
             <div>

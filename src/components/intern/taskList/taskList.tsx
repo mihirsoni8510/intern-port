@@ -51,7 +51,9 @@ const TaskList = ({ showControls = true, limit }: TaskListProps) => {
   const { user } = useUser();
   const [loading, setLoading] = useState(true);
   const [tasks, setTasks] = useState<InternTask[]>([]);
-  const [assignedProjects, setAssignedProjects] = useState<AssignedProject[]>([]);
+  const [assignedProjects, setAssignedProjects] = useState<AssignedProject[]>(
+    []
+  );
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [filterStatus, setFilterStatus] = useState<string>("all");
   const [expandedTasks, setExpandedTasks] = useState<{
@@ -62,9 +64,25 @@ const TaskList = ({ showControls = true, limit }: TaskListProps) => {
   }>({});
 
   const techOptions = [
-    "React", "Next.js", "JavaScript", "TypeScript", "Node.js", "Python",
-    "Java", "C#", "PHP", "Angular", "Vue.js", "Flutter", "Swift", "Kotlin",
-    "SQL", "MongoDB", "Firebase", "AWS", "Azure",
+    "React",
+    "Next.js",
+    "JavaScript",
+    "TypeScript",
+    "Node.js",
+    "Python",
+    "Java",
+    "C#",
+    "PHP",
+    "Angular",
+    "Vue.js",
+    "Flutter",
+    "Swift",
+    "Kotlin",
+    "SQL",
+    "MongoDB",
+    "Firebase",
+    "AWS",
+    "Azure",
   ];
 
   useProjectRealtime();
@@ -87,7 +105,7 @@ const TaskList = ({ showControls = true, limit }: TaskListProps) => {
           .eq("id", user.id)
           .single();
 
-        if (error && error.code !== 'PGRST116') throw error; // PGRST116 is "not found"
+        if (error && error.code !== "PGRST116") throw error; // PGRST116 is "not found"
         setTasks(data?.task || []);
       } catch (error) {
         console.error("Error fetching tasks:", error);
@@ -98,46 +116,45 @@ const TaskList = ({ showControls = true, limit }: TaskListProps) => {
     fetchTasks();
   }, [user]);
 
-  
   // Fetch assigned projects from admin
-useEffect(() => {
-  async function fetchAssignedProjects() {
-    if (!user?.id) {
-      return;
+  useEffect(() => {
+    async function fetchAssignedProjects() {
+      if (!user?.id) {
+        return;
+      }
+
+      try {
+        // Fetch all projects and filter on client side for exact match
+        const { data, error } = await supabase.from("projects").select("*");
+
+        if (error) throw error;
+
+        // Filter on client side to ensure exact match
+        const filteredData =
+          data?.filter((project) => {
+            try {
+              const assignees =
+                typeof project.assignee === "string"
+                  ? JSON.parse(project.assignee)
+                  : project.assignee;
+              return Array.isArray(assignees) && assignees.includes(user.id);
+            } catch {
+              return false;
+            }
+          }) || [];
+
+        console.log(filteredData, "assign");
+        setAssignedProjects(filteredData);
+      } catch (error) {
+        console.error("Error fetching assigned projects:", error);
+        toast.error("Error fetching assigned projects");
+      } finally {
+        setLoading(false);
+      }
     }
 
-    try {
-      // Fetch all projects and filter on client side for exact match
-      const { data, error } = await supabase
-        .from("projects")
-        .select("*");
-
-      if (error) throw error;
-      
-      // Filter on client side to ensure exact match
-      const filteredData = data?.filter(project => {
-        try {
-          const assignees = typeof project.assignee === 'string' 
-            ? JSON.parse(project.assignee) 
-            : project.assignee;
-          return Array.isArray(assignees) && assignees.includes(user.id);
-        } catch {
-          return false;
-        }
-      }) || [];
-      
-      console.log(filteredData, 'assign');
-      setAssignedProjects(filteredData);
-    } catch (error) {
-      console.error("Error fetching assigned projects:", error);
-      toast.error("Error fetching assigned projects");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  fetchAssignedProjects();
-}, [user]);
+    fetchAssignedProjects();
+  }, [user]);
 
   // Real-time listener for new project assignments
   useEffect(() => {
@@ -155,20 +172,20 @@ useEffect(() => {
         async (payload) => {
           // Type the project data properly
           const project = (payload.new || payload.old) as AssignedProject;
-          
+
           // Check if this intern is assigned to this project
           if (project?.assignee?.includes(user.id)) {
             if (payload.eventType === "INSERT") {
-              setAssignedProjects(prev => [...prev, project]);
+              setAssignedProjects((prev) => [...prev, project]);
               toast.success(`New project assigned: ${project.project_name}`);
             } else if (payload.eventType === "UPDATE") {
-              setAssignedProjects(prev => 
-                prev.map(p => p.id === project.id ? project : p)
+              setAssignedProjects((prev) =>
+                prev.map((p) => (p.id === project.id ? project : p))
               );
               toast.info(`Project updated: ${project.project_name}`);
             } else if (payload.eventType === "DELETE") {
-              setAssignedProjects(prev => 
-                prev.filter(p => p.id !== project.id)
+              setAssignedProjects((prev) =>
+                prev.filter((p) => p.id !== project.id)
               );
               toast.info(`Project removed: ${project.project_name}`);
             }
@@ -263,7 +280,7 @@ useEffect(() => {
   const convertProjectToTask = (project: AssignedProject): InternTask => {
     const endDate = new Date(project.start_date);
     endDate.setDate(endDate.getDate() + project.duration);
-    
+
     return {
       projectName: project.project_name,
       description: project.description,
@@ -278,16 +295,13 @@ useEffect(() => {
   };
 
   // Combine personal tasks and assigned projects
-  const allTasks = [
-    ...tasks,
-    ...assignedProjects.map(convertProjectToTask)
-  ];
+  const allTasks = [...tasks, ...assignedProjects.map(convertProjectToTask)];
 
   // Apply filtering and limiting
   let filteredTasks = allTasks.filter(
     (task) => filterStatus === "all" || task.status === filterStatus
   );
-  
+
   if (limit && limit > 0) {
     filteredTasks = filteredTasks.slice(0, limit);
   }
@@ -376,7 +390,9 @@ useEffect(() => {
                     <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-sm text-gray-600">
                       <div className="flex items-center">
                         <Calendar size={14} className="mr-1" />
-                        <span>{new Date(project.start_date).toDateString()}</span>
+                        <span>
+                          {new Date(project.start_date).toDateString()}
+                        </span>
                       </div>
                       <div className="flex items-center">
                         <Clock size={14} className="mr-1" />
@@ -416,22 +432,37 @@ useEffect(() => {
                           {project.description || "No description provided"}
                         </p>
                       </div>
-                      
+
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                         <div>
-                          <span className="font-medium text-gray-700">Start Date:</span>
-                          <p className="text-gray-600">{new Date(project.start_date).toDateString()}</p>
+                          <span className="font-medium text-gray-700">
+                            Start Date:
+                          </span>
+                          <p className="text-gray-600">
+                            {new Date(project.start_date).toDateString()}
+                          </p>
                         </div>
                         <div>
-                          <span className="font-medium text-gray-700">Duration:</span>
-                          <p className="text-gray-600">{project.duration} days</p>
+                          <span className="font-medium text-gray-700">
+                            Duration:
+                          </span>
+                          <p className="text-gray-600">
+                            {project.duration} days
+                          </p>
                         </div>
                         <div>
-                          <span className="font-medium text-gray-700">Priority:</span>
-                          <p className={`font-medium ${
-                            project.priority === "high" ? "text-red-600" :
-                            project.priority === "medium" ? "text-yellow-600" : "text-green-600"
-                          }`}>
+                          <span className="font-medium text-gray-700">
+                            Priority:
+                          </span>
+                          <p
+                            className={`font-medium ${
+                              project.priority === "high"
+                                ? "text-red-600"
+                                : project.priority === "medium"
+                                ? "text-yellow-600"
+                                : "text-green-600"
+                            }`}
+                          >
                             {project.priority.toUpperCase()}
                           </p>
                         </div>
@@ -439,8 +470,9 @@ useEffect(() => {
 
                       <div className="bg-blue-50 p-3 rounded border-l-4 border-blue-400">
                         <p className="text-sm text-blue-800">
-                          📌 This is a project assigned by your administrator. 
-                          You can track your progress by adding personal tasks below.
+                          📌 This is a project assigned by your administrator.
+                          You can track your progress by adding personal tasks
+                          below.
                         </p>
                       </div>
                     </div>
@@ -457,11 +489,13 @@ useEffect(() => {
         <h2 className="text-xl font-semibold text-gray-800 mb-4">
           Personal Projects ({tasks.length})
         </h2>
-        
+
         {tasks.length === 0 ? (
           <div className="bg-gray-50 border border-dashed border-gray-300 rounded-lg p-8 text-center">
             <p className="text-gray-500">
-              No personal tasks added yet. {showControls && 'Click "Add Personal Task" to create your first task.'}
+              No personal tasks added yet.{" "}
+              {showControls &&
+                'Click "Add Personal Task" to create your first task.'}
             </p>
           </div>
         ) : (
@@ -630,7 +664,9 @@ useEffect(() => {
                           />
                         ) : (
                           <div className="w-full border border-gray-300 rounded-md px-3 py-2">
-                            {task.zipFileUrl ? "File uploaded" : "No file uploaded"}
+                            {task.zipFileUrl
+                              ? "File uploaded"
+                              : "No file uploaded"}
                           </div>
                         )}
                       </div>
@@ -678,31 +714,29 @@ useEffect(() => {
                           Technologies Used
                         </label>
                         <div className="flex flex-wrap gap-2 mt-2">
-                          {showControls ? (
-                            techOptions.map((tech) => (
-                              <button
-                                key={tech}
-                                type="button"
-                                onClick={() => toggleTechnology(index, tech)}
-                                className={`px-3 py-1 rounded-full text-sm font-medium transition-colors ${
-                                  task.technologies?.includes(tech)
-                                    ? "bg-blue-100 border-blue-300 text-blue-800"
-                                    : "bg-gray-100 border-gray-200 text-gray-600 hover:bg-gray-200"
-                                }`}
-                              >
-                                {tech}
-                              </button>
-                            ))
-                          ) : (
-                            task.technologies?.map((tech) => (
-                              <span
-                                key={tech}
-                                className="px-3 py-1 rounded-full text-sm font-medium bg-blue-100 border-blue-300 text-blue-800"
-                              >
-                                {tech}
-                              </span>
-                            ))
-                          )}
+                          {showControls
+                            ? techOptions.map((tech) => (
+                                <button
+                                  key={tech}
+                                  type="button"
+                                  onClick={() => toggleTechnology(index, tech)}
+                                  className={`px-3 py-1 rounded-full text-sm font-medium transition-colors ${
+                                    task.technologies?.includes(tech)
+                                      ? "bg-blue-100 border-blue-300 text-blue-800"
+                                      : "bg-gray-100 border-gray-200 text-gray-600 hover:bg-gray-200"
+                                  }`}
+                                >
+                                  {tech}
+                                </button>
+                              ))
+                            : task.technologies?.map((tech) => (
+                                <span
+                                  key={tech}
+                                  className="px-3 py-1 rounded-full text-sm font-medium bg-blue-100 border-blue-300 text-blue-800"
+                                >
+                                  {tech}
+                                </span>
+                              ))}
                         </div>
                       </div>
                     </div>

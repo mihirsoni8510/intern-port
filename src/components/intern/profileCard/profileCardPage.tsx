@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -8,15 +7,14 @@ import ProfileDisplay from "./profileDisplay";
 import EditProfileForm from "./editProfile";
 import { ProfileData } from "@/utils/type";
 
-
 interface ProfileCardProps {
   serverProfile?: ProfileData;
   showEditButton?: boolean;
 }
 
-const ProfileCard: React.FC<ProfileCardProps> = ({ 
-  serverProfile,     
-  showEditButton = false 
+const ProfileCard: React.FC<ProfileCardProps> = ({
+  serverProfile,
+  showEditButton = false,
 }) => {
   const { user: authUser, loading: authLoading } = useUser();
 

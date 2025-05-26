@@ -7,10 +7,9 @@ import {
   Book,
   ChevronLeft,
   ChevronRight,
-  LogOut
+  LogOut,
 } from "lucide-react";
 import { ProfileData } from "@/utils/type";
-
 
 interface SidebarProps {
   onSelect?: (page: string) => void;
@@ -36,12 +35,13 @@ export default function Sidebar({ onSelect, serverProfile }: SidebarProps) {
   };
 
   const handleLogout = async () => {
-   
     try {
-      const { createClientComponentClient } = await import("@supabase/auth-helpers-nextjs");
+      const { createClientComponentClient } = await import(
+        "@supabase/auth-helpers-nextjs"
+      );
       const supabase = createClientComponentClient();
       await supabase.auth.signOut();
-      
+
       // Redirect to login page after successful logout
       window.location.href = "/login"; // or use Next.js router
     } catch (error) {
@@ -201,7 +201,7 @@ export default function Sidebar({ onSelect, serverProfile }: SidebarProps) {
             ))}
           </ul>
         </nav>
-        
+
         {/* Logout Button */}
         <div className={`${collapsed ? "px-2 pb-6" : "px-4 pb-6"}`}>
           <button
