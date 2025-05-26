@@ -13,7 +13,7 @@ export async function middleware(req: NextRequest) {
   } = await supabase.auth.getSession();
 
   // Public routes
-  const publicRoutes = ["/signin", "/signup", "/forgot-password"];
+  const publicRoutes = ["/signin", "/signup", "/forgot_password"];
   const isPublicRoute = publicRoutes.some(
     (route) =>
       req.nextUrl.pathname === route ||

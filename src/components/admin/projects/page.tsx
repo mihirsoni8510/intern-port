@@ -200,13 +200,13 @@ const Projects = ({ interns }: ProjectsProps) => {
 
   return (
     <div className="p-6 max-w-4xl mx-auto">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-800 mb-4">My Projects</h1>
+      <div className="mb-6 flex justify-end">
+        {/* <h1 className="text-3xl font-bold text-gray-800 mb-4">My Projects</h1> */}
 
         {!showForm && !editingProject ? (
           <button
             onClick={() => setShowForm(true)}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition duration-200"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition duration-200"
           >
             + Create New Project
           </button>
