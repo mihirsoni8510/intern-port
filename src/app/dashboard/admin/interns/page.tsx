@@ -24,9 +24,9 @@ export default async function DashboardIntern({
     .eq("id", resolvedParams.id)
     .single();
  
-  if (internError) {
-    console.error("Error fetching intern details:", internError);
-  }
+  // if (internError) {
+  //   console.error("Error fetching intern details:", internError);
+  // }
  
   // Fetch intern's projects
   const { data: projects, error: projectsError } = await supabase
